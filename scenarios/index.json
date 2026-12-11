@@ -15,6 +15,9 @@
     "openai-gpt-6-1-terra.json",
     "google-gemini-4-carbon.json",
     "google-gemini-4-hydrogen.json",
-    "google-gemini-4-neon.json"
+    "google-gemini-4-neon.json",
+    "draft-gpt-6-3-2026-12-11.json",
+    "draft-gpt-6-3-astra-2026-12-11.json",
+    "draft-gemini-4-caching-pricing-2026-12-11.json"
   ]
 }
