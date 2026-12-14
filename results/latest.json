@@ -4,33 +4,17 @@
     "needsReview": 5
   },
   "mode": "desk",
-  "generatedAt": "2026-12-11T19:56:29.744Z",
-  "runDate": "2026-12-11",
+  "generatedAt": "2026-12-14T19:49:13.943Z",
+  "runDate": "2026-12-14",
   "trigger": "scheduled",
-  "fullAudit": false,
-  "runUrl": "https://github.com/pawan-maheshwari/assay/actions/runs/48863291454",
+  "fullAudit": true,
+  "runUrl": "https://github.com/pawan-maheshwari/assay/actions/runs/49376997222",
   "keys": {
     "openai": false,
     "anthropic": false,
     "gemini": false
   },
-  "newModels": [
-    {
-      "provider": "openai",
-      "id": "gpt-6.3",
-      "via": "release notes"
-    },
-    {
-      "provider": "openai",
-      "id": "gpt-6.3-astra",
-      "via": "release notes"
-    },
-    {
-      "provider": "gemini",
-      "id": "gemini-4-caching-pricing",
-      "via": "release notes"
-    }
-  ],
+  "newModels": [],
   "scenarios": {},
   "skipped": {}
 }
