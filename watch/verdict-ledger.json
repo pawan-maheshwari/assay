@@ -1369,6 +1369,310 @@
         }
       },
       "history": []
+    },
+    "google-gemini-helium/c1": {
+      "fp": "895a2a55",
+      "verdict": "ok",
+      "sealed": "2026-12-19",
+      "reviewed": "2026-12-19",
+      "conditions": {
+        "metric": "index_points",
+        "claimed": 5,
+        "scope": "in",
+        "baseline": {
+          "modelId": "gemini-4-hydrogen",
+          "provider": "gemini",
+          "setting": null
+        },
+        "candidate": {
+          "modelId": "gemini-helium",
+          "provider": "gemini",
+          "setting": null
+        },
+        "evidence": {
+          "baseline": 50,
+          "candidate": 55,
+          "unit": "Intelligence Index points",
+          "sources": [
+            {
+              "url": "https://artificialanalysis.ai/models/comparisons/gemini-helium-vs-gemini-4-hydrogen",
+              "date": "2026-12-19"
+            }
+          ]
+        },
+        "guard": null
+      },
+      "history": []
+    },
+    "google-gemini-helium/c2": {
+      "fp": "7d8be98a",
+      "verdict": "ok",
+      "sealed": "2026-12-19",
+      "reviewed": "2026-12-19",
+      "conditions": {
+        "metric": "out_tokens",
+        "claimed": 40,
+        "scope": "in",
+        "baseline": {
+          "modelId": "gemini-4-hydrogen",
+          "provider": "gemini",
+          "setting": null
+        },
+        "candidate": {
+          "modelId": "gemini-helium",
+          "provider": "gemini",
+          "setting": null
+        },
+        "evidence": {
+          "baseline": 169,
+          "candidate": 97,
+          "unit": "thousand output tokens per index task",
+          "sources": [
+            {
+              "url": "https://artificialanalysis.ai/articles/gemini-helium",
+              "date": "2026-12-18"
+            },
+            {
+              "url": "https://artificialanalysis.ai/models/gemini-helium",
+              "date": "2026-12-19"
+            }
+          ]
+        },
+        "guard": {
+          "baseline": 50,
+          "candidate": 50
+        }
+      },
+      "history": []
+    },
+    "google-gemini-helium/c3": {
+      "fp": "7dffc398",
+      "verdict": "part",
+      "sealed": "2026-12-19",
+      "reviewed": "2026-12-19",
+      "conditions": {
+        "metric": "latency",
+        "claimed": 50,
+        "scope": "proxy",
+        "baseline": {
+          "modelId": "gemini-4-hydrogen",
+          "provider": "gemini",
+          "setting": null
+        },
+        "candidate": {
+          "modelId": "gemini-helium",
+          "provider": "gemini",
+          "setting": null
+        },
+        "evidence": {
+          "baseline": 15,
+          "candidate": 11,
+          "unit": "minutes per index task",
+          "sources": [
+            {
+              "url": "https://artificialanalysis.ai/models/comparisons/gemini-helium-vs-gemini-4-hydrogen",
+              "date": "2026-12-19"
+            }
+          ]
+        },
+        "guard": {
+          "baseline": 50,
+          "candidate": 55
+        }
+      },
+      "history": []
+    },
+    "google-gemini-helium/c4": {
+      "fp": "143131f6",
+      "verdict": "bad",
+      "sealed": "2026-12-19",
+      "reviewed": "2026-12-19",
+      "conditions": {
+        "metric": "cost_task",
+        "claimed": 20,
+        "scope": "proxy",
+        "baseline": {
+          "modelId": "gemini-4-hydrogen",
+          "provider": "gemini",
+          "setting": null,
+          "priceIn": 1.5,
+          "priceOut": 7.5
+        },
+        "candidate": {
+          "modelId": "gemini-helium",
+          "provider": "gemini",
+          "setting": null,
+          "priceIn": 1.5,
+          "priceOut": 7.5
+        },
+        "evidence": {
+          "baseline": 0.9,
+          "candidate": 0.91,
+          "unit": "$ per index task",
+          "sources": [
+            {
+              "url": "https://artificialanalysis.ai/models/comparisons/gemini-helium-vs-gemini-4-hydrogen",
+              "date": "2026-12-19"
+            }
+          ]
+        },
+        "guard": {
+          "baseline": 36,
+          "candidate": 40
+        }
+      },
+      "history": []
+    },
+    "google-gemini-helium/c5": {
+      "fp": "34f58abf",
+      "verdict": "ok",
+      "sealed": "2026-12-19",
+      "reviewed": "2026-12-19",
+      "conditions": {
+        "metric": "accuracy",
+        "claimed": 5.9,
+        "scope": "in",
+        "baseline": {
+          "modelId": "gemini-4-hydrogen",
+          "provider": "gemini",
+          "setting": null
+        },
+        "candidate": {
+          "modelId": "gemini-helium",
+          "provider": "gemini",
+          "setting": null
+        },
+        "evidence": {
+          "baseline": 58.8,
+          "candidate": 64.7,
+          "unit": "% correct",
+          "sources": [
+            {
+              "url": "https://artificialanalysis.ai/models/comparisons/gemini-helium-vs-gemini-4-hydrogen",
+              "date": "2026-12-19"
+            }
+          ]
+        },
+        "guard": null
+      },
+      "history": []
+    },
+    "openai-gpt-6-3-astra/c1": {
+      "fp": "de14be39",
+      "verdict": "bad",
+      "sealed": "2026-12-19",
+      "reviewed": "2026-12-19",
+      "conditions": {
+        "metric": "output_speed",
+        "claimed": 25,
+        "scope": "in",
+        "baseline": {
+          "modelId": "gpt-6.2-astra",
+          "provider": "openai",
+          "setting": null
+        },
+        "candidate": {
+          "modelId": "gpt-6.3-astra",
+          "provider": "openai",
+          "setting": null
+        },
+        "evidence": {
+          "baseline": 54.2,
+          "candidate": 54.2,
+          "unit": "output tokens per second, mean of five effort levels",
+          "sources": [
+            {
+              "url": "https://artificialanalysis.ai/models/gpt-6-3-astra",
+              "date": "2026-12-19"
+            },
+            {
+              "url": "https://artificialanalysis.ai/models/gpt-6-2-astra",
+              "date": "2026-12-19"
+            }
+          ]
+        },
+        "guard": null
+      },
+      "history": []
+    },
+    "openai-gpt-6-3-astra/c2": {
+      "fp": "3a6a9364",
+      "verdict": "ok",
+      "sealed": "2026-12-19",
+      "reviewed": "2026-12-19",
+      "conditions": {
+        "metric": "accuracy",
+        "claimed": 1.5,
+        "scope": "in",
+        "baseline": {
+          "modelId": "claude-opus-5-5",
+          "provider": "anthropic",
+          "setting": null
+        },
+        "candidate": {
+          "modelId": "gpt-6.3-astra",
+          "provider": "openai",
+          "setting": null
+        },
+        "evidence": {
+          "baseline": 59,
+          "candidate": 63.6,
+          "unit": "% of tasks solved",
+          "sources": [
+            {
+              "url": "https://artificialanalysis.ai/models/gpt-6-3-astra",
+              "date": "2026-12-19"
+            },
+            {
+              "url": "https://artificialanalysis.ai/articles/gemini-helium",
+              "date": "2026-12-18"
+            }
+          ]
+        },
+        "guard": null
+      },
+      "history": []
+    },
+    "openai-gpt-6-3-astra/c3": {
+      "fp": "f8acbe5f",
+      "verdict": "ok",
+      "sealed": "2026-12-19",
+      "reviewed": "2026-12-19",
+      "conditions": {
+        "metric": "cost_task",
+        "claimed": 90,
+        "scope": "proxy",
+        "baseline": {
+          "modelId": "claude-fable-5-2",
+          "provider": "anthropic",
+          "setting": null,
+          "priceIn": 8,
+          "priceOut": 40
+        },
+        "candidate": {
+          "modelId": "gpt-6.3-astra",
+          "provider": "openai",
+          "setting": null,
+          "priceIn": 8,
+          "priceOut": 40
+        },
+        "evidence": {
+          "baseline": 26.54,
+          "candidate": 6.13,
+          "unit": "$ per index task",
+          "sources": [
+            {
+              "url": "https://artificialanalysis.ai/articles/gpt-6-3-astra-new-number-two-intelligence",
+              "date": "2026-12-11"
+            }
+          ]
+        },
+        "guard": {
+          "baseline": 65,
+          "candidate": 64
+        }
+      },
+      "history": []
     }
   },
   "maxAgeDays": 90
