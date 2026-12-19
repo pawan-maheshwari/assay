@@ -1,0 +1,375 @@
+{
+  "schema": "assay-scenario/1",
+  "id": "google-gemini-helium",
+  "title": "Gemini Helium against Gemini 4 Hydrogen",
+  "vendor": "Google",
+  "released": "2026-12-18",
+  "checked": "2026-12-19",
+  "summary": "Google says Helium, which replaces Hydrogen five weeks after it launched at the same $1.50/$7.50 price, scores 5 points higher on the Artificial Analysis Intelligence Index, matches Hydrogen's best score at its default setting with over 40% fewer output tokens, finishes coding turns up to twice as fast and cuts coding costs by 20% to 30%. Independent measurements confirm the quality and token claims. The speed gain is real but about half the headline, and at medium thinking the measured saving is quality, not cost.",
+  "sources": [
+    {
+      "id": "vp",
+      "label": "Introducing Gemini Helium",
+      "publisher": "Google",
+      "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-helium/",
+      "date": "2026-12-18",
+      "type": "vendor"
+    },
+    {
+      "id": "vn",
+      "label": "What's new in Gemini Helium (model ID, thinking levels, migration)",
+      "publisher": "Google AI Studio",
+      "url": "https://aistudio.google.com/docs/whats-new-gemini-helium",
+      "date": "2026-12-18",
+      "type": "vendor"
+    },
+    {
+      "id": "aa1",
+      "label": "Gemini Helium vs Gemini 4 Hydrogen, all effort levels (Intelligence Index v5.1)",
+      "publisher": "Artificial Analysis",
+      "url": "https://artificialanalysis.ai/models/comparisons/gemini-helium-vs-gemini-4-hydrogen",
+      "date": "2026-12-19",
+      "type": "independent"
+    },
+    {
+      "id": "aa2",
+      "label": "Gemini Helium launch analysis (output tokens, cost and hallucination rate)",
+      "publisher": "Artificial Analysis",
+      "url": "https://artificialanalysis.ai/articles/gemini-helium",
+      "date": "2026-12-18",
+      "type": "independent"
+    },
+    {
+      "id": "aa3",
+      "label": "Gemini Helium model page (output tokens per task by effort)",
+      "publisher": "Artificial Analysis",
+      "url": "https://artificialanalysis.ai/models/gemini-helium",
+      "date": "2026-12-19",
+      "type": "independent"
+    }
+  ],
+  "models": [
+    {
+      "id": "h4x",
+      "label": "Gemini 4 Hydrogen (xhigh)",
+      "provider": "gemini",
+      "modelId": "gemini-4-hydrogen",
+      "idVerified": true,
+      "priceIn": 1.5,
+      "priceOut": 7.5,
+      "setting": "Extra-high thinking, Hydrogen's top score."
+    },
+    {
+      "id": "h4m",
+      "label": "Gemini 4 Hydrogen (medium)",
+      "provider": "gemini",
+      "modelId": "gemini-4-hydrogen",
+      "idVerified": true,
+      "priceIn": 1.5,
+      "priceOut": 7.5,
+      "setting": "Medium thinking."
+    },
+    {
+      "id": "hex",
+      "label": "Gemini Helium (xhigh)",
+      "provider": "gemini",
+      "modelId": "gemini-helium",
+      "idVerified": true,
+      "priceIn": 1.5,
+      "priceOut": 7.5,
+      "setting": "Extra-high thinking."
+    },
+    {
+      "id": "heh",
+      "label": "Gemini Helium (high)",
+      "provider": "gemini",
+      "modelId": "gemini-helium",
+      "idVerified": true,
+      "priceIn": 1.5,
+      "priceOut": 7.5,
+      "setting": "High thinking (default)."
+    },
+    {
+      "id": "hem",
+      "label": "Gemini Helium (medium)",
+      "provider": "gemini",
+      "modelId": "gemini-helium",
+      "idVerified": true,
+      "priceIn": 1.5,
+      "priceOut": 7.5,
+      "setting": "Medium thinking."
+    }
+  ],
+  "claims": [
+    {
+      "id": "c1",
+      "text": "Scores 55 on the Artificial Analysis Intelligence Index, 5 points above Hydrogen's 50",
+      "claimedBy": "Google",
+      "baseline": "h4x",
+      "candidate": "hex",
+      "metric": "index_points",
+      "claimed": 5,
+      "scope": "in",
+      "ref": {
+        "baseline": 50,
+        "candidate": 55,
+        "unit": "Intelligence Index points",
+        "sources": [
+          "aa1"
+        ],
+        "note": "Intelligence Index v5.1, both at xhigh. Helium also leads Hydrogen at every shared effort level."
+      },
+      "vendorSources": [
+        "vp"
+      ],
+      "kind": "vendor"
+    },
+    {
+      "id": "c2",
+      "text": "At its default setting, matches Hydrogen's top score while using over 40% fewer output tokens",
+      "claimedBy": "Google",
+      "baseline": "h4x",
+      "candidate": "heh",
+      "metric": "out_tokens",
+      "claimed": 40,
+      "scope": "in",
+      "ref": {
+        "baseline": 169,
+        "candidate": 97,
+        "unit": "thousand output tokens per index task",
+        "sources": [
+          "aa2",
+          "aa3"
+        ],
+        "note": "Helium at high (its default) against Hydrogen at xhigh, as Google framed it. Cost per task fell from $3.61 to $2.28."
+      },
+      "guard": {
+        "baseline": 50,
+        "candidate": 50,
+        "label": "Intelligence Index",
+        "sources": [
+          "aa1"
+        ]
+      },
+      "vendorSources": [
+        "vp"
+      ],
+      "kind": "vendor"
+    },
+    {
+      "id": "c3",
+      "text": "Finishes coding turns up to 2 times faster than Hydrogen at xhigh",
+      "claimedBy": "Google",
+      "baseline": "h4x",
+      "candidate": "hex",
+      "metric": "latency",
+      "claimed": 50,
+      "scope": "proxy",
+      "scopeNote": "Google measured live internal coding turns. This uses Artificial Analysis time per index task at xhigh, which includes coding and agentic work.",
+      "ref": {
+        "baseline": 15.0,
+        "candidate": 11.0,
+        "unit": "minutes per index task",
+        "sources": [
+          "aa1"
+        ],
+        "note": "Both at xhigh. Output speed rose from 188 to 251 tokens per second and time to first token fell from 40.0 to 25.2 seconds."
+      },
+      "guard": {
+        "baseline": 50,
+        "candidate": 55,
+        "label": "Intelligence Index",
+        "sources": [
+          "aa1"
+        ]
+      },
+      "vendorSources": [
+        "vp"
+      ],
+      "kind": "vendor"
+    },
+    {
+      "id": "c4",
+      "text": "Cuts estimated coding costs by 20% to 30% at medium thinking",
+      "claimedBy": "Google",
+      "baseline": "h4m",
+      "candidate": "hem",
+      "metric": "cost_task",
+      "claimed": 20,
+      "scope": "proxy",
+      "scopeNote": "Google measured live internal coding. This uses Artificial Analysis cost per index task at medium and tests the bottom of the range.",
+      "ref": {
+        "baseline": 0.9,
+        "candidate": 0.91,
+        "unit": "$ per index task",
+        "sources": [
+          "aa1"
+        ],
+        "note": "Both at medium. Cost is flat, but Terminal-Bench 4.1 rose from 28.3% to 39.4%, so the gain at medium shows up as quality, not savings."
+      },
+      "guard": {
+        "baseline": 36,
+        "candidate": 40,
+        "label": "Intelligence Index",
+        "sources": [
+          "aa1"
+        ]
+      },
+      "vendorSources": [
+        "vp"
+      ],
+      "kind": "vendor"
+    },
+    {
+      "id": "c5",
+      "text": "Scores 64.7% on HLE-Diamond, up from Hydrogen's 58.8%",
+      "claimedBy": "Google",
+      "baseline": "h4x",
+      "candidate": "hex",
+      "metric": "accuracy",
+      "claimed": 5.9,
+      "scope": "in",
+      "ref": {
+        "baseline": 58.8,
+        "candidate": 64.7,
+        "unit": "% correct",
+        "sources": [
+          "aa1"
+        ],
+        "note": "Both at xhigh, run by Artificial Analysis."
+      },
+      "vendorSources": [
+        "vp"
+      ],
+      "kind": "vendor"
+    },
+    {
+      "id": "c6",
+      "text": "Reaches 1,755 on Arena's WebDev leaderboard, up from Hydrogen's 1,699",
+      "claimedBy": "Google",
+      "baseline": "h4x",
+      "candidate": "hex",
+      "metric": "index_points",
+      "claimed": 56,
+      "scope": "in",
+      "ref": null,
+      "noRefNote": "Arena's leaderboard could not be read when this was checked, so Google's figure has not been confirmed. Re-check it on Arena before relying on it.",
+      "vendorSources": [
+        "vp"
+      ],
+      "kind": "vendor"
+    },
+    {
+      "id": "c7",
+      "text": "Scores 86.8% on GraphWalks long-context reasoning, up from Hydrogen's 58.5%",
+      "claimedBy": "Google",
+      "baseline": "h4x",
+      "candidate": "hex",
+      "metric": "accuracy",
+      "claimed": 28.3,
+      "scope": "in",
+      "ref": null,
+      "noRefNote": "No independent GraphWalks run has been published yet. Test it with long documents of your own before relying on the 1M-token context.",
+      "vendorSources": [
+        "vp"
+      ],
+      "kind": "vendor"
+    }
+  ],
+  "observations": [
+    {
+      "text": "Helium invents more answers on knowledge questions: its AA-Omniscience hallucination rate is 18% at xhigh against Hydrogen's 8%, and 30% at low and 59% at minimal. Google reports fabricated claims nearly halved, but that figure comes from its internal coding tests.",
+      "sources": [
+        "aa2",
+        "vp"
+      ]
+    },
+    {
+      "text": "At xhigh, Helium is very verbose: about 166k output tokens per index task against a 64.2k median for comparable models, so the token saving holds at the default setting, not at the top one.",
+      "sources": [
+        "aa3"
+      ]
+    },
+    {
+      "text": "Price and context are unchanged from Hydrogen: $1.50 in and $7.50 out per million tokens, cached input at $0.075, and a 1M-token context window.",
+      "sources": [
+        "vp",
+        "aa1"
+      ]
+    },
+    {
+      "text": "Two defaults change on migration: PDFs are sent as page images only unless text layers are requested, and video processing defaults differ for background requests. Check document and video pipelines before switching.",
+      "sources": [
+        "vn"
+      ]
+    },
+    {
+      "text": "Agentic workflow scores did not move at the top setting: AutomationBench-AA is 85.2% for Helium and 85.4% for Hydrogen at xhigh.",
+      "sources": [
+        "aa1"
+      ]
+    }
+  ],
+  "livePack": {
+    "note": "Starter tasks plus multi-step efficiency tasks.",
+    "settings": {
+      "repeats": 3,
+      "maxTokens": 8000
+    },
+    "extraTasks": [
+      {
+        "id": "e1",
+        "cat": "Efficiency",
+        "grader": "number",
+        "expected": "205",
+        "prompt": "A train leaves at 09:40 and arrives at 13:05 the same day. How many minutes is the journey? Answer with the number only."
+      },
+      {
+        "id": "e2",
+        "cat": "Efficiency",
+        "grader": "number",
+        "expected": "46",
+        "prompt": "How many positive integers below 100 are divisible by 3 or by 5? Answer with the number only."
+      },
+      {
+        "id": "e3",
+        "cat": "Efficiency",
+        "grader": "exact",
+        "expected": "friday",
+        "prompt": "If today is Wednesday, what day of the week will it be 100 days from today? Answer with the day name only."
+      },
+      {
+        "id": "e4",
+        "cat": "Efficiency",
+        "grader": "number",
+        "expected": "28",
+        "prompt": "A shop gives 20% off, then a further 10% off the reduced price. What is the total discount as a percentage of the original price? Answer with the number only."
+      },
+      {
+        "id": "e5",
+        "cat": "Efficiency",
+        "grader": "exact",
+        "expected": "0.45",
+        "prompt": "Which is the largest of these: 3/7, 0.45, 4/9, 0.43? Answer with the value exactly as written in the list."
+      },
+      {
+        "id": "e6",
+        "cat": "Efficiency",
+        "grader": "json",
+        "expected": {
+          "po": "PO-7781",
+          "total": 15000
+        },
+        "prompt": "Return only JSON with keys \"po\" and \"total\" (total as a number, in rupees) for this order: \"PO-7781 for 12 units at Rs 1,250 each.\""
+      },
+      {
+        "id": "e7",
+        "cat": "Efficiency",
+        "grader": "number",
+        "expected": "5",
+        "prompt": "How many vowels (a, e, i, o, u) are in the word \"transformation\"? Answer with the number only."
+      }
+    ]
+  },
+  "vendorSource": "vp"
+}
