@@ -1,0 +1,474 @@
+{
+  "schema": "assay-scenario/1",
+  "id": "anthropic-opus-5-6",
+  "title": "Claude Opus 5.6 against Opus 5.5 and GPT-6.3 Astra",
+  "vendor": "Anthropic",
+  "released": "2026-12-21",
+  "checked": "2026-12-22",
+  "summary": "Anthropic kept Opus at $4/$20 and says Opus 5.6 tops the Artificial Analysis Intelligence Index at 65, leads GPT-6.3 Astra on agentic coding, and matches Astra's best score at about a third of the cost. Independent measurements confirm the index, cost and Terminal-Bench 4.1 claims, and the jump over Opus 5.5 at medium effort. The coding-research claims are weaker: on FrontierCode the lead over Astra is about two-thirds of what Anthropic shows, and on Terminal-Bench-Science GPT-6.3 Astra is ahead in independent runs.",
+  "sources": [
+    {
+      "id": "vp",
+      "label": "Introducing Claude Opus 5.6 and Claude Sonnet 5.6",
+      "publisher": "Anthropic",
+      "url": "https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6",
+      "date": "2026-12-21",
+      "type": "vendor"
+    },
+    {
+      "id": "pr",
+      "label": "Claude API pricing (Opus 5.6, Sonnet 5.6, fast mode)",
+      "publisher": "Anthropic",
+      "url": "https://platform.claude.com/docs/en/about-claude/pricing",
+      "date": "2026-12-22",
+      "type": "vendor"
+    },
+    {
+      "id": "aa1",
+      "label": "Claude Opus 5.6 model page, all effort levels (Intelligence Index v5.1)",
+      "publisher": "Artificial Analysis",
+      "url": "https://artificialanalysis.ai/models/claude-opus-5-6",
+      "date": "2026-12-21",
+      "type": "independent"
+    },
+    {
+      "id": "aa2",
+      "label": "Claude Opus 5.6 vs Opus 5.5, all effort levels",
+      "publisher": "Artificial Analysis",
+      "url": "https://artificialanalysis.ai/models/comparisons/claude-opus-5-6-vs-claude-opus-5-5",
+      "date": "2026-12-21",
+      "type": "independent"
+    },
+    {
+      "id": "aa3",
+      "label": "Claude Opus 5.6 vs GPT-6.3 Astra, all effort levels",
+      "publisher": "Artificial Analysis",
+      "url": "https://artificialanalysis.ai/models/comparisons/claude-opus-5-6-vs-gpt-6-3-astra",
+      "date": "2026-12-21",
+      "type": "independent"
+    },
+    {
+      "id": "aa4",
+      "label": "Claude Opus 5.5 model page (Omniscience, HealthBench Professional)",
+      "publisher": "Artificial Analysis",
+      "url": "https://artificialanalysis.ai/models/claude-opus-5-5",
+      "date": "2026-12-21",
+      "type": "independent"
+    }
+  ],
+  "models": [
+    {
+      "id": "o55m",
+      "label": "Opus 5.5 (medium)",
+      "provider": "anthropic",
+      "modelId": "claude-opus-5-5",
+      "idVerified": true,
+      "priceIn": 4,
+      "priceOut": 20,
+      "setting": "Medium effort.",
+      "extraBody": {
+        "output_config": {
+          "effort": "medium"
+        }
+      }
+    },
+    {
+      "id": "o56m",
+      "label": "Opus 5.6 (medium)",
+      "provider": "anthropic",
+      "modelId": "claude-opus-5-6",
+      "idVerified": true,
+      "priceIn": 4,
+      "priceOut": 20,
+      "setting": "Medium effort.",
+      "extraBody": {
+        "output_config": {
+          "effort": "medium"
+        }
+      }
+    },
+    {
+      "id": "o56h",
+      "label": "Opus 5.6 (high)",
+      "provider": "anthropic",
+      "modelId": "claude-opus-5-6",
+      "idVerified": true,
+      "priceIn": 4,
+      "priceOut": 20,
+      "setting": "High effort.",
+      "extraBody": {
+        "output_config": {
+          "effort": "high"
+        }
+      }
+    },
+    {
+      "id": "o56xh",
+      "label": "Opus 5.6 (xhigh)",
+      "provider": "anthropic",
+      "modelId": "claude-opus-5-6",
+      "idVerified": true,
+      "priceIn": 4,
+      "priceOut": 20,
+      "setting": "Extra-high effort.",
+      "extraBody": {
+        "output_config": {
+          "effort": "xhigh"
+        }
+      }
+    },
+    {
+      "id": "o56x",
+      "label": "Opus 5.6 (max)",
+      "provider": "anthropic",
+      "modelId": "claude-opus-5-6",
+      "idVerified": true,
+      "priceIn": 4,
+      "priceOut": 20,
+      "setting": "Max effort.",
+      "extraBody": {
+        "output_config": {
+          "effort": "max"
+        }
+      }
+    },
+    {
+      "id": "a63x",
+      "label": "GPT-6.3 Astra (max)",
+      "provider": "openai",
+      "modelId": "gpt-6.3-astra",
+      "idVerified": true,
+      "priceIn": 8,
+      "priceOut": 40,
+      "setting": "Max reasoning."
+    },
+    {
+      "id": "a63xh",
+      "label": "GPT-6.3 Astra (xhigh)",
+      "provider": "openai",
+      "modelId": "gpt-6.3-astra",
+      "idVerified": true,
+      "priceIn": 8,
+      "priceOut": 40,
+      "setting": "Extra-high reasoning."
+    }
+  ],
+  "claims": [
+    {
+      "id": "c1",
+      "text": "At medium effort, scores 59 on the Intelligence Index against Opus 5.5's 45, at lower cost per task",
+      "claimedBy": "Anthropic",
+      "baseline": "o55m",
+      "candidate": "o56m",
+      "metric": "index_points",
+      "claimed": 14,
+      "scope": "in",
+      "ref": {
+        "baseline": 45,
+        "candidate": 59,
+        "unit": "Intelligence Index points",
+        "sources": [
+          "aa2"
+        ],
+        "note": "Both at medium. Cost per index task fell from $2.91 to about $1.60, so the lower-cost part holds too."
+      },
+      "vendorSources": [
+        "vp"
+      ],
+      "kind": "vendor"
+    },
+    {
+      "id": "c2",
+      "text": "Tops the Artificial Analysis Intelligence Index at 65, ahead of GPT-6.3 Astra's best of 61",
+      "claimedBy": "Anthropic",
+      "baseline": "a63x",
+      "candidate": "o56x",
+      "metric": "index_points",
+      "claimed": 4,
+      "scope": "in",
+      "ref": {
+        "baseline": 61,
+        "candidate": 65,
+        "unit": "Intelligence Index points",
+        "sources": [
+          "aa1",
+          "aa3"
+        ],
+        "note": "Intelligence Index v5.1, both at max. Artificial Analysis also ranks it first overall, 3 points above Claude Fable 5.2."
+      },
+      "vendorSources": [
+        "vp"
+      ],
+      "kind": "vendor"
+    },
+    {
+      "id": "c3",
+      "text": "Gains 25 points over Opus 5.5 on FrontierCode 2.0 at medium effort (56% against 31%)",
+      "claimedBy": "Anthropic",
+      "baseline": "o55m",
+      "candidate": "o56m",
+      "metric": "accuracy",
+      "claimed": 25,
+      "scope": "proxy",
+      "scopeNote": "Anthropic charts its own FrontierCode 2.0 runs. This uses Artificial Analysis's FrontierCode-AA 2.0 at the same effort.",
+      "ref": {
+        "baseline": 33.1,
+        "candidate": 52.9,
+        "unit": "% of tasks solved",
+        "sources": [
+          "aa2"
+        ],
+        "note": "Both at medium. A 19.8-point gain: large, but short of the 25 points charted."
+      },
+      "vendorSources": [
+        "vp"
+      ],
+      "kind": "vendor"
+    },
+    {
+      "id": "c4",
+      "text": "Edges GPT-6.3 Astra on Terminal-Bench-Science scientific research tasks (79.3% against 78.9%)",
+      "claimedBy": "Anthropic",
+      "baseline": "a63xh",
+      "candidate": "o56x",
+      "metric": "accuracy",
+      "claimed": 0.4,
+      "scope": "in",
+      "ref": {
+        "baseline": 79.0,
+        "candidate": 77.6,
+        "unit": "% of tasks solved",
+        "sources": [
+          "aa3"
+        ],
+        "note": "Opus 5.6 at max against Astra at xhigh, whose 79.0% matches the figure Anthropic used. Astra at max scores 82.9%, so the gap is wider at Astra's top setting."
+      },
+      "vendorSources": [
+        "vp"
+      ],
+      "kind": "vendor"
+    },
+    {
+      "id": "c5",
+      "text": "At high effort, matches GPT-6.3 Astra's best index score of 61 at about one-third of the cost",
+      "claimedBy": "Anthropic",
+      "baseline": "a63x",
+      "candidate": "o56h",
+      "metric": "cost_task",
+      "claimed": 67,
+      "scope": "in",
+      "ref": {
+        "baseline": 8.06,
+        "candidate": 2.2,
+        "unit": "$ per index task",
+        "sources": [
+          "aa3"
+        ],
+        "note": "Opus 5.6 at high against GPT-6.3 Astra at max, both scoring 61. Opus costs about 27% as much per task."
+      },
+      "guard": {
+        "baseline": 61,
+        "candidate": 61,
+        "label": "Intelligence Index",
+        "sources": [
+          "aa3"
+        ]
+      },
+      "vendorSources": [
+        "vp"
+      ],
+      "kind": "vendor"
+    },
+    {
+      "id": "c6",
+      "text": "Leads GPT-6.3 Astra on Terminal-Bench 4.1 agentic coding (73.0% against 67.3%)",
+      "claimedBy": "Anthropic",
+      "baseline": "a63x",
+      "candidate": "o56x",
+      "metric": "accuracy",
+      "claimed": 5.7,
+      "scope": "in",
+      "ref": {
+        "baseline": 66.2,
+        "candidate": 73.2,
+        "unit": "% of tasks solved",
+        "sources": [
+          "aa3"
+        ],
+        "note": "Both at max, run by Artificial Analysis. The lead is slightly wider than Anthropic shows; against Astra at xhigh (66.7%) it is 6.5 points."
+      },
+      "vendorSources": [
+        "vp"
+      ],
+      "kind": "vendor"
+    },
+    {
+      "id": "c7",
+      "text": "Leads GPT-6.3 Astra on FrontierCode 2.0 agentic coding (57.6% against 44.1%)",
+      "claimedBy": "Anthropic",
+      "baseline": "a63xh",
+      "candidate": "o56xh",
+      "metric": "accuracy",
+      "claimed": 13.5,
+      "scope": "proxy",
+      "scopeNote": "Anthropic reports FrontierCode 2.0 Main on its own harness. This uses Artificial Analysis's FrontierCode-AA 2.0 run, which scores Opus lower.",
+      "ref": {
+        "baseline": 44.6,
+        "candidate": 53.2,
+        "unit": "% of tasks solved",
+        "sources": [
+          "aa3"
+        ],
+        "note": "Both at xhigh. Against Astra at max (48.4%) the lead shrinks to 4.8 points."
+      },
+      "vendorSources": [
+        "vp"
+      ],
+      "kind": "vendor"
+    },
+    {
+      "id": "c8",
+      "text": "Fast mode runs up to 2.5 times faster, at $8/$40 per million tokens",
+      "claimedBy": "Anthropic",
+      "baseline": "o56x",
+      "candidate": "o56x",
+      "metric": "output_speed",
+      "claimed": 150,
+      "scope": "in",
+      "ref": null,
+      "noRefNote": "Artificial Analysis has not yet published output speed for Opus 5.6 in either mode, and fast mode is only on Google Cloud for now. Re-check once speed figures appear.",
+      "vendorSources": [
+        "vp"
+      ],
+      "kind": "vendor"
+    },
+    {
+      "id": "c9",
+      "text": "Acts against Claude's constitution in 0.5% of audited transcripts, against 2.3% for Opus 5.5",
+      "claimedBy": "Anthropic",
+      "baseline": "o55m",
+      "candidate": "o56x",
+      "metric": "score_rel",
+      "claimed": 0,
+      "scope": "in",
+      "ref": null,
+      "noRefNote": "This comes from Anthropic's own behavioural audit. Anthropic says its external testers did not review the launch post or system card, and no independent figure has been published.",
+      "vendorSources": [
+        "vp"
+      ],
+      "kind": "vendor"
+    }
+  ],
+  "observations": [
+    {
+      "text": "Prices are unchanged from Opus 5.5 at $4 in and $20 out per million tokens, so every cost gain is efficiency, not a price cut. Fast mode costs double.",
+      "sources": [
+        "vp",
+        "pr"
+      ]
+    },
+    {
+      "text": "Opus 5.6 at low effort (59) already beats Opus 5.5 at max (55), at about $1.44 per index task against $12.22.",
+      "sources": [
+        "aa2",
+        "aa3"
+      ]
+    },
+    {
+      "text": "It invents fewer answers: the AA-Omniscience non-hallucination rate at max rose from 49.7% to 69.0%.",
+      "sources": [
+        "aa1",
+        "aa4"
+      ]
+    },
+    {
+      "text": "Anthropic's table cites 76.7% on HealthBench Professional from Artificial Analysis, but the Artificial Analysis page shows 73.9% at max. Still well above Opus 5.5's 59.9%.",
+      "sources": [
+        "vp",
+        "aa1",
+        "aa4"
+      ]
+    },
+    {
+      "text": "New safeguards quietly hand some biology, cryptography and AI-pretraining requests to older models (Opus 5 or Opus 5.5). Anthropic says under 0.5% of sessions are affected; teams in those fields should check which model answered.",
+      "sources": [
+        "vp"
+      ]
+    },
+    {
+      "text": "Thinking is always on. Requests that try to switch it off return an error.",
+      "sources": [
+        "vp"
+      ]
+    },
+    {
+      "text": "Two Artificial Analysis snapshots on launch day differ by a few cents per task (for example $11.37 and $11.56 at max). Verdicts use the later figures where both exist.",
+      "sources": [
+        "aa2",
+        "aa3"
+      ]
+    }
+  ],
+  "livePack": {
+    "note": "Runs the 15 starter tasks plus 7 multi-step efficiency tasks. Add tasks from your own work before trusting a verdict.",
+    "settings": {
+      "repeats": 3,
+      "maxTokens": 8000
+    },
+    "extraTasks": [
+      {
+        "id": "e1",
+        "cat": "Efficiency",
+        "grader": "number",
+        "expected": "205",
+        "prompt": "A train leaves at 09:40 and arrives at 13:05 the same day. How many minutes is the journey? Answer with the number only."
+      },
+      {
+        "id": "e2",
+        "cat": "Efficiency",
+        "grader": "number",
+        "expected": "46",
+        "prompt": "How many positive integers below 100 are divisible by 3 or by 5? Answer with the number only."
+      },
+      {
+        "id": "e3",
+        "cat": "Efficiency",
+        "grader": "exact",
+        "expected": "friday",
+        "prompt": "If today is Wednesday, what day of the week will it be 100 days from today? Answer with the day name only."
+      },
+      {
+        "id": "e4",
+        "cat": "Efficiency",
+        "grader": "number",
+        "expected": "28",
+        "prompt": "A shop gives 20% off, then a further 10% off the reduced price. What is the total discount as a percentage of the original price? Answer with the number only."
+      },
+      {
+        "id": "e5",
+        "cat": "Efficiency",
+        "grader": "exact",
+        "expected": "0.45",
+        "prompt": "Which is the largest of these: 3/7, 0.45, 4/9, 0.43? Answer with the value exactly as written in the list."
+      },
+      {
+        "id": "e6",
+        "cat": "Efficiency",
+        "grader": "json",
+        "expected": {
+          "po": "PO-7781",
+          "total": 15000
+        },
+        "prompt": "Return only JSON with keys \"po\" and \"total\" (total as a number, in rupees) for this order: \"PO-7781 for 12 units at Rs 1,250 each.\""
+      },
+      {
+        "id": "e7",
+        "cat": "Efficiency",
+        "grader": "number",
+        "expected": "5",
+        "prompt": "How many vowels (a, e, i, o, u) are in the word \"transformation\"? Answer with the number only."
+      }
+    ]
+  },
+  "vendorSource": "vp"
+}

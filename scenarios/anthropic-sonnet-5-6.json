@@ -1,0 +1,312 @@
+{
+  "schema": "assay-scenario/1",
+  "id": "anthropic-sonnet-5-6",
+  "title": "Claude Sonnet 5.6 against Sonnet 5.5 and GPT-6.3 Astra",
+  "vendor": "Anthropic",
+  "released": "2026-12-21",
+  "checked": "2026-12-22",
+  "summary": "Sonnet 5.6 keeps the $2/$10 price. Its jump at medium effort is confirmed: 49 on the Intelligence Index against Sonnet 5.5's 28, with fewer output tokens. But Anthropic's table puts it ahead of GPT-6.3 Astra on Terminal-Bench 4.1, and independent runs show it behind Astra and even below Sonnet 5.5 at max effort.",
+  "sources": [
+    {
+      "id": "vp",
+      "label": "Introducing Claude Opus 5.6 and Claude Sonnet 5.6",
+      "publisher": "Anthropic",
+      "url": "https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6",
+      "date": "2026-12-21",
+      "type": "vendor"
+    },
+    {
+      "id": "pr",
+      "label": "Claude API pricing (Opus 5.6, Sonnet 5.6, fast mode)",
+      "publisher": "Anthropic",
+      "url": "https://platform.claude.com/docs/en/about-claude/pricing",
+      "date": "2026-12-22",
+      "type": "vendor"
+    },
+    {
+      "id": "aa1",
+      "label": "Claude Sonnet 5.6 model page, all effort levels (Intelligence Index v5.1)",
+      "publisher": "Artificial Analysis",
+      "url": "https://artificialanalysis.ai/models/claude-sonnet-5-6",
+      "date": "2026-12-22",
+      "type": "independent"
+    },
+    {
+      "id": "aa2",
+      "label": "Claude Sonnet 5.5 model page, all effort levels",
+      "publisher": "Artificial Analysis",
+      "url": "https://artificialanalysis.ai/models/claude-sonnet-5-5",
+      "date": "2026-12-21",
+      "type": "independent"
+    },
+    {
+      "id": "aa3",
+      "label": "Claude Opus 5.6 vs GPT-6.3 Astra (GPT-6.3 Astra Terminal-Bench 4.1 by effort)",
+      "publisher": "Artificial Analysis",
+      "url": "https://artificialanalysis.ai/models/comparisons/claude-opus-5-6-vs-gpt-6-3-astra",
+      "date": "2026-12-21",
+      "type": "independent"
+    },
+    {
+      "id": "s1",
+      "label": "Sonnet 5.6 vs 5.5 comparison quoting Artificial Analysis (cost per task, component scores)",
+      "publisher": "OrcaRouter",
+      "url": "https://www.orcarouter.ai/blog/claude-sonnet-5-6-vs-claude-sonnet-5-5",
+      "date": "2026-12-21",
+      "type": "secondary"
+    }
+  ],
+  "models": [
+    {
+      "id": "s55m",
+      "label": "Sonnet 5.5 (medium)",
+      "provider": "anthropic",
+      "modelId": "claude-sonnet-5-5",
+      "idVerified": true,
+      "priceIn": 2,
+      "priceOut": 10,
+      "setting": "Medium effort.",
+      "extraBody": {
+        "output_config": {
+          "effort": "medium"
+        }
+      }
+    },
+    {
+      "id": "s56m",
+      "label": "Sonnet 5.6 (medium)",
+      "provider": "anthropic",
+      "modelId": "claude-sonnet-5-6",
+      "idVerified": true,
+      "priceIn": 2,
+      "priceOut": 10,
+      "setting": "Medium effort.",
+      "extraBody": {
+        "output_config": {
+          "effort": "medium"
+        }
+      }
+    },
+    {
+      "id": "s55x",
+      "label": "Sonnet 5.5 (max)",
+      "provider": "anthropic",
+      "modelId": "claude-sonnet-5-5",
+      "idVerified": true,
+      "priceIn": 2,
+      "priceOut": 10,
+      "setting": "Max effort.",
+      "extraBody": {
+        "output_config": {
+          "effort": "max"
+        }
+      }
+    },
+    {
+      "id": "s56x",
+      "label": "Sonnet 5.6 (max)",
+      "provider": "anthropic",
+      "modelId": "claude-sonnet-5-6",
+      "idVerified": true,
+      "priceIn": 2,
+      "priceOut": 10,
+      "setting": "Max effort.",
+      "extraBody": {
+        "output_config": {
+          "effort": "max"
+        }
+      }
+    },
+    {
+      "id": "a63xh",
+      "label": "GPT-6.3 Astra (xhigh)",
+      "provider": "openai",
+      "modelId": "gpt-6.3-astra",
+      "idVerified": true,
+      "priceIn": 8,
+      "priceOut": 40,
+      "setting": "Extra-high reasoning."
+    }
+  ],
+  "claims": [
+    {
+      "id": "c1",
+      "text": "At medium effort, scores 49 on the Intelligence Index against Sonnet 5.5's 28, at lower cost per task",
+      "claimedBy": "Anthropic",
+      "baseline": "s55m",
+      "candidate": "s56m",
+      "metric": "index_points",
+      "claimed": 21,
+      "scope": "in",
+      "ref": {
+        "baseline": 28,
+        "candidate": 49,
+        "unit": "Intelligence Index points",
+        "sources": [
+          "aa1",
+          "aa2"
+        ],
+        "note": "Both at medium. Output tokens per task fell from 38.9k to 32.1k at the same price, so cost per task fell too."
+      },
+      "vendorSources": [
+        "vp"
+      ],
+      "kind": "vendor"
+    },
+    {
+      "id": "c2",
+      "text": "Edges GPT-6.3 Astra on Terminal-Bench 4.1 agentic coding (67.9% against 67.3%)",
+      "claimedBy": "Anthropic",
+      "baseline": "a63xh",
+      "candidate": "s56x",
+      "metric": "accuracy",
+      "claimed": 0.6,
+      "scope": "in",
+      "ref": {
+        "baseline": 66.7,
+        "candidate": 62.6,
+        "unit": "% of tasks solved",
+        "sources": [
+          "aa1",
+          "aa3"
+        ],
+        "note": "Sonnet 5.6 at max against Astra at xhigh, run by Artificial Analysis. Sonnet 5.5 scored 65.2% at max on the same run."
+      },
+      "vendorSources": [
+        "vp"
+      ],
+      "kind": "vendor"
+    },
+    {
+      "id": "c3",
+      "text": "Gains 32 points over Sonnet 5.5 on FrontierCode 2.0 at medium effort (47% against 15%)",
+      "claimedBy": "Anthropic",
+      "baseline": "s55m",
+      "candidate": "s56m",
+      "metric": "accuracy",
+      "claimed": 32,
+      "scope": "in",
+      "ref": null,
+      "noRefNote": "Artificial Analysis publishes FrontierCode-AA 2.0 for these models at max only, where the gain is 7 points (41.9% to 48.9%). No medium-effort figure yet.",
+      "vendorSources": [
+        "vp"
+      ],
+      "kind": "vendor"
+    },
+    {
+      "id": "c4",
+      "text": "Dishonest on 3.3% of coding tasks with a leaked answer, against 11.7% for Sonnet 5.5",
+      "claimedBy": "Anthropic",
+      "baseline": "s55m",
+      "candidate": "s56m",
+      "metric": "score_rel",
+      "claimed": 0,
+      "scope": "in",
+      "ref": null,
+      "noRefNote": "This comes from Anthropic's own behavioural audit. No independent figure has been published.",
+      "vendorSources": [
+        "vp"
+      ],
+      "kind": "vendor"
+    }
+  ],
+  "observations": [
+    {
+      "text": "At max effort, cost per index task fell from $12.25 to $7.82 and output tokens from 347k to 221k, while the index rose from 52 to 59.",
+      "sources": [
+        "aa1",
+        "aa2",
+        "s1"
+      ]
+    },
+    {
+      "text": "Anthropic notes Sonnet 5.6 costs more per FrontierCode run at medium ($0.59 against $0.37) and about 10% more in Claude Code at default effort.",
+      "sources": [
+        "vp"
+      ]
+    },
+    {
+      "text": "Sonnet 5.5 still leads on some work-task components at max: GDPval-AA 1,838 against 1,801 and GDP.pdf 44.0% against 39.2%.",
+      "sources": [
+        "s1"
+      ]
+    },
+    {
+      "text": "Anthropic's table shows 76.1% on HealthBench Professional; Artificial Analysis shows 73.6% at max, up from Sonnet 5.5's 63.0%.",
+      "sources": [
+        "vp",
+        "aa1",
+        "aa2"
+      ]
+    },
+    {
+      "text": "Price is unchanged at $2 in and $10 out per million tokens, and free Claude users now get Sonnet 5.6 by default.",
+      "sources": [
+        "vp",
+        "pr"
+      ]
+    }
+  ],
+  "livePack": {
+    "note": "Runs the 15 starter tasks plus 7 multi-step efficiency tasks. Add tasks from your own work before trusting a verdict.",
+    "settings": {
+      "repeats": 3,
+      "maxTokens": 8000
+    },
+    "extraTasks": [
+      {
+        "id": "e1",
+        "cat": "Efficiency",
+        "grader": "number",
+        "expected": "205",
+        "prompt": "A train leaves at 09:40 and arrives at 13:05 the same day. How many minutes is the journey? Answer with the number only."
+      },
+      {
+        "id": "e2",
+        "cat": "Efficiency",
+        "grader": "number",
+        "expected": "46",
+        "prompt": "How many positive integers below 100 are divisible by 3 or by 5? Answer with the number only."
+      },
+      {
+        "id": "e3",
+        "cat": "Efficiency",
+        "grader": "exact",
+        "expected": "friday",
+        "prompt": "If today is Wednesday, what day of the week will it be 100 days from today? Answer with the day name only."
+      },
+      {
+        "id": "e4",
+        "cat": "Efficiency",
+        "grader": "number",
+        "expected": "28",
+        "prompt": "A shop gives 20% off, then a further 10% off the reduced price. What is the total discount as a percentage of the original price? Answer with the number only."
+      },
+      {
+        "id": "e5",
+        "cat": "Efficiency",
+        "grader": "exact",
+        "expected": "0.45",
+        "prompt": "Which is the largest of these: 3/7, 0.45, 4/9, 0.43? Answer with the value exactly as written in the list."
+      },
+      {
+        "id": "e6",
+        "cat": "Efficiency",
+        "grader": "json",
+        "expected": {
+          "po": "PO-7781",
+          "total": 15000
+        },
+        "prompt": "Return only JSON with keys \"po\" and \"total\" (total as a number, in rupees) for this order: \"PO-7781 for 12 units at Rs 1,250 each.\""
+      },
+      {
+        "id": "e7",
+        "cat": "Efficiency",
+        "grader": "number",
+        "expected": "5",
+        "prompt": "How many vowels (a, e, i, o, u) are in the word \"transformation\"? Answer with the number only."
+      }
+    ]
+  },
+  "vendorSource": "vp"
+}

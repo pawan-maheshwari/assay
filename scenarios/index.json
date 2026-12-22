@@ -19,6 +19,8 @@
     "draft-gpt-6-3-2026-12-11.json",
     "draft-gemini-4-caching-pricing-2026-12-11.json",
     "google-gemini-helium.json",
-    "openai-gpt-6-3-astra.json"
+    "openai-gpt-6-3-astra.json",
+    "anthropic-opus-5-6.json",
+    "anthropic-sonnet-5-6.json"
   ]
 }
