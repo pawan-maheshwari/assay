@@ -1673,6 +1673,379 @@
         }
       },
       "history": []
+    },
+    "anthropic-opus-5-6/c1": {
+      "fp": "ce5fc154",
+      "verdict": "ok",
+      "sealed": "2026-12-22",
+      "reviewed": "2026-12-22",
+      "conditions": {
+        "metric": "index_points",
+        "claimed": 14,
+        "scope": "in",
+        "baseline": {
+          "modelId": "claude-opus-5-5",
+          "provider": "anthropic",
+          "setting": {
+            "output_config": {
+              "effort": "medium"
+            }
+          }
+        },
+        "candidate": {
+          "modelId": "claude-opus-5-6",
+          "provider": "anthropic",
+          "setting": {
+            "output_config": {
+              "effort": "medium"
+            }
+          }
+        },
+        "evidence": {
+          "baseline": 45,
+          "candidate": 59,
+          "unit": "Intelligence Index points",
+          "sources": [
+            {
+              "url": "https://artificialanalysis.ai/models/comparisons/claude-opus-5-6-vs-claude-opus-5-5",
+              "date": "2026-12-21"
+            }
+          ]
+        },
+        "guard": null
+      },
+      "history": []
+    },
+    "anthropic-opus-5-6/c2": {
+      "fp": "8f6b8117",
+      "verdict": "ok",
+      "sealed": "2026-12-22",
+      "reviewed": "2026-12-22",
+      "conditions": {
+        "metric": "index_points",
+        "claimed": 4,
+        "scope": "in",
+        "baseline": {
+          "modelId": "gpt-6.3-astra",
+          "provider": "openai",
+          "setting": null
+        },
+        "candidate": {
+          "modelId": "claude-opus-5-6",
+          "provider": "anthropic",
+          "setting": {
+            "output_config": {
+              "effort": "max"
+            }
+          }
+        },
+        "evidence": {
+          "baseline": 61,
+          "candidate": 65,
+          "unit": "Intelligence Index points",
+          "sources": [
+            {
+              "url": "https://artificialanalysis.ai/models/claude-opus-5-6",
+              "date": "2026-12-21"
+            },
+            {
+              "url": "https://artificialanalysis.ai/models/comparisons/claude-opus-5-6-vs-gpt-6-3-astra",
+              "date": "2026-12-21"
+            }
+          ]
+        },
+        "guard": null
+      },
+      "history": []
+    },
+    "anthropic-opus-5-6/c3": {
+      "fp": "c0090bdd",
+      "verdict": "part",
+      "sealed": "2026-12-22",
+      "reviewed": "2026-12-22",
+      "conditions": {
+        "metric": "accuracy",
+        "claimed": 25,
+        "scope": "proxy",
+        "baseline": {
+          "modelId": "claude-opus-5-5",
+          "provider": "anthropic",
+          "setting": {
+            "output_config": {
+              "effort": "medium"
+            }
+          }
+        },
+        "candidate": {
+          "modelId": "claude-opus-5-6",
+          "provider": "anthropic",
+          "setting": {
+            "output_config": {
+              "effort": "medium"
+            }
+          }
+        },
+        "evidence": {
+          "baseline": 33.1,
+          "candidate": 52.9,
+          "unit": "% of tasks solved",
+          "sources": [
+            {
+              "url": "https://artificialanalysis.ai/models/comparisons/claude-opus-5-6-vs-claude-opus-5-5",
+              "date": "2026-12-21"
+            }
+          ]
+        },
+        "guard": null
+      },
+      "history": []
+    },
+    "anthropic-opus-5-6/c4": {
+      "fp": "a8da9178",
+      "verdict": "bad",
+      "sealed": "2026-12-22",
+      "reviewed": "2026-12-22",
+      "conditions": {
+        "metric": "accuracy",
+        "claimed": 0.4,
+        "scope": "in",
+        "baseline": {
+          "modelId": "gpt-6.3-astra",
+          "provider": "openai",
+          "setting": null
+        },
+        "candidate": {
+          "modelId": "claude-opus-5-6",
+          "provider": "anthropic",
+          "setting": {
+            "output_config": {
+              "effort": "max"
+            }
+          }
+        },
+        "evidence": {
+          "baseline": 79,
+          "candidate": 77.6,
+          "unit": "% of tasks solved",
+          "sources": [
+            {
+              "url": "https://artificialanalysis.ai/models/comparisons/claude-opus-5-6-vs-gpt-6-3-astra",
+              "date": "2026-12-21"
+            }
+          ]
+        },
+        "guard": null
+      },
+      "history": []
+    },
+    "anthropic-opus-5-6/c5": {
+      "fp": "770bf6b9",
+      "verdict": "ok",
+      "sealed": "2026-12-22",
+      "reviewed": "2026-12-22",
+      "conditions": {
+        "metric": "cost_task",
+        "claimed": 67,
+        "scope": "in",
+        "baseline": {
+          "modelId": "gpt-6.3-astra",
+          "provider": "openai",
+          "setting": null,
+          "priceIn": 8,
+          "priceOut": 40
+        },
+        "candidate": {
+          "modelId": "claude-opus-5-6",
+          "provider": "anthropic",
+          "setting": {
+            "output_config": {
+              "effort": "high"
+            }
+          },
+          "priceIn": 4,
+          "priceOut": 20
+        },
+        "evidence": {
+          "baseline": 8.06,
+          "candidate": 2.2,
+          "unit": "$ per index task",
+          "sources": [
+            {
+              "url": "https://artificialanalysis.ai/models/comparisons/claude-opus-5-6-vs-gpt-6-3-astra",
+              "date": "2026-12-21"
+            }
+          ]
+        },
+        "guard": {
+          "baseline": 61,
+          "candidate": 61
+        }
+      },
+      "history": []
+    },
+    "anthropic-opus-5-6/c6": {
+      "fp": "97ec3c72",
+      "verdict": "ok",
+      "sealed": "2026-12-22",
+      "reviewed": "2026-12-22",
+      "conditions": {
+        "metric": "accuracy",
+        "claimed": 5.7,
+        "scope": "in",
+        "baseline": {
+          "modelId": "gpt-6.3-astra",
+          "provider": "openai",
+          "setting": null
+        },
+        "candidate": {
+          "modelId": "claude-opus-5-6",
+          "provider": "anthropic",
+          "setting": {
+            "output_config": {
+              "effort": "max"
+            }
+          }
+        },
+        "evidence": {
+          "baseline": 66.2,
+          "candidate": 73.2,
+          "unit": "% of tasks solved",
+          "sources": [
+            {
+              "url": "https://artificialanalysis.ai/models/comparisons/claude-opus-5-6-vs-gpt-6-3-astra",
+              "date": "2026-12-21"
+            }
+          ]
+        },
+        "guard": null
+      },
+      "history": []
+    },
+    "anthropic-opus-5-6/c7": {
+      "fp": "7c45b036",
+      "verdict": "part",
+      "sealed": "2026-12-22",
+      "reviewed": "2026-12-22",
+      "conditions": {
+        "metric": "accuracy",
+        "claimed": 13.5,
+        "scope": "proxy",
+        "baseline": {
+          "modelId": "gpt-6.3-astra",
+          "provider": "openai",
+          "setting": null
+        },
+        "candidate": {
+          "modelId": "claude-opus-5-6",
+          "provider": "anthropic",
+          "setting": {
+            "output_config": {
+              "effort": "xhigh"
+            }
+          }
+        },
+        "evidence": {
+          "baseline": 44.6,
+          "candidate": 53.2,
+          "unit": "% of tasks solved",
+          "sources": [
+            {
+              "url": "https://artificialanalysis.ai/models/comparisons/claude-opus-5-6-vs-gpt-6-3-astra",
+              "date": "2026-12-21"
+            }
+          ]
+        },
+        "guard": null
+      },
+      "history": []
+    },
+    "anthropic-sonnet-5-6/c1": {
+      "fp": "1a88ed61",
+      "verdict": "ok",
+      "sealed": "2026-12-22",
+      "reviewed": "2026-12-22",
+      "conditions": {
+        "metric": "index_points",
+        "claimed": 21,
+        "scope": "in",
+        "baseline": {
+          "modelId": "claude-sonnet-5-5",
+          "provider": "anthropic",
+          "setting": {
+            "output_config": {
+              "effort": "medium"
+            }
+          }
+        },
+        "candidate": {
+          "modelId": "claude-sonnet-5-6",
+          "provider": "anthropic",
+          "setting": {
+            "output_config": {
+              "effort": "medium"
+            }
+          }
+        },
+        "evidence": {
+          "baseline": 28,
+          "candidate": 49,
+          "unit": "Intelligence Index points",
+          "sources": [
+            {
+              "url": "https://artificialanalysis.ai/models/claude-sonnet-5-6",
+              "date": "2026-12-22"
+            },
+            {
+              "url": "https://artificialanalysis.ai/models/claude-sonnet-5-5",
+              "date": "2026-12-21"
+            }
+          ]
+        },
+        "guard": null
+      },
+      "history": []
+    },
+    "anthropic-sonnet-5-6/c2": {
+      "fp": "be92678d",
+      "verdict": "bad",
+      "sealed": "2026-12-22",
+      "reviewed": "2026-12-22",
+      "conditions": {
+        "metric": "accuracy",
+        "claimed": 0.6,
+        "scope": "in",
+        "baseline": {
+          "modelId": "gpt-6.3-astra",
+          "provider": "openai",
+          "setting": null
+        },
+        "candidate": {
+          "modelId": "claude-sonnet-5-6",
+          "provider": "anthropic",
+          "setting": {
+            "output_config": {
+              "effort": "max"
+            }
+          }
+        },
+        "evidence": {
+          "baseline": 66.7,
+          "candidate": 62.6,
+          "unit": "% of tasks solved",
+          "sources": [
+            {
+              "url": "https://artificialanalysis.ai/models/claude-sonnet-5-6",
+              "date": "2026-12-22"
+            },
+            {
+              "url": "https://artificialanalysis.ai/models/comparisons/claude-opus-5-6-vs-gpt-6-3-astra",
+              "date": "2026-12-21"
+            }
+          ]
+        },
+        "guard": null
+      },
+      "history": []
     }
   },
   "maxAgeDays": 90

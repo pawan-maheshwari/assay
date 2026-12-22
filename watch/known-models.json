@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-11",
+  "updated": "2026-12-22",
   "baselined": true,
   "notesBaselined": true,
   "models": [
@@ -482,6 +482,11 @@
       "provider": "gemini",
       "id": "gemini-4-caching-pricing",
       "firstSeen": "2026-12-11"
+    },
+    {
+      "provider": "openai",
+      "id": "gpt-6.2-cyber",
+      "firstSeen": "2026-12-22"
     }
   ]
 }
