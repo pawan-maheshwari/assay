@@ -54,6 +54,14 @@
       "url": "https://www.orcarouter.ai/blog/claude-sonnet-5-6-vs-claude-sonnet-5-5",
       "date": "2026-12-21",
       "type": "secondary"
+    },
+    {
+      "id": "vals41",
+      "label": "Terminal-Bench 4.1 leaderboard (66 tasks, average of 3 runs, Mini-SWE-agent harness)",
+      "publisher": "Vals AI",
+      "url": "https://www.vals.ai/benchmarks/terminal-bench-4-1",
+      "date": "2026-12-22",
+      "type": "independent"
     }
   ],
   "models": [
@@ -175,7 +183,19 @@
       "vendorSources": [
         "vp"
       ],
-      "kind": "vendor"
+      "kind": "vendor",
+      "cross": [
+        {
+          "source": "vals41",
+          "baseline": 71.72,
+          "candidate": 62.63,
+          "unit": "% of tasks solved",
+          "directionOnly": true,
+          "tol": 5,
+          "note": "Vals AI runs every model in the same minimal harness but does not state effort settings, so only the direction of the gap is checked. 66 tasks, so gaps under 5 points are within noise.",
+          "checked": "2026-12-25"
+        }
+      ]
     },
     {
       "id": "c3",

@@ -1,0 +1,23 @@
+{
+  "_notes": {
+    "what": "Assay's own weekly test. Runs daily at 05:15 UTC through free API allowances only; a round is one ISO week and resumes each day until every model has answered every question.",
+    "secrets": "AUTOTEST_KEY opens the encrypted question bank (autotest/bank.enc). GEMINI_API_KEY is a free Google AI Studio key. With a secret missing, the run writes its status and stops: nothing is charged and nothing breaks.",
+    "models": "A model that is not offered to the key, or is paid only, is marked unavailable for the round and skipped. Daily or per-minute limits pause a model until the next day.",
+    "votesOn": "Claim metrics the own test may vote on: it checks only the direction of a gap on general questions, never its size, speed or cost.",
+    "terms": "Gemini API Additional Terms (Unpaid Services): prompts and answers may be used by Google to improve its products and may be read by human reviewers; nothing sensitive goes in, and questions are regenerated every round. No clause restricts benchmarking. Using outputs to build competing models is not allowed, and Assay doesn't."
+  },
+  "models": [
+    { "provider": "gemini", "id": "gemini-helium", "label": "Gemini Helium" },
+    { "provider": "gemini", "id": "gemini-4-hydrogen", "label": "Gemini 4 Hydrogen" },
+    { "provider": "gemini", "id": "gemini-3.8-flash", "label": "Gemini 3.8 Flash" },
+    { "provider": "gemini", "id": "gemini-3.6-flash", "label": "Gemini 3.6 Flash" }
+  ],
+  "maxPerModelPerDay": 20,
+  "delayMs": 7000,
+  "maxMinutes": 45,
+  "maxOutputTokens": 8192,
+  "callTimeoutSec": 180,
+  "minPaired": 20,
+  "regressionThreshold": 5,
+  "votesOn": ["accuracy", "index_points"]
+}

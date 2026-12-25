@@ -703,6 +703,7 @@ const VERDICTS = {
   part: { word: "Plated",     sub: "PARTLY TRUE",  color: "var(--part)", text: "Delivered 40–80%, or the gain cost accuracy." },
   bad:  { word: "Fool's gold",sub: "MARKETING",    color: "var(--bad)",  text: "Under 40% of the claim, or it got worse." },
   na:   { word: "Too close",  sub: "WITHIN NOISE", color: "var(--na)",   text: "The gap is within normal measurement noise, so it can't be confirmed or refuted. Not scored." },
+  split:{ word: "Split",      sub: "SOURCES DISAGREE", color: "var(--na)", text: "Independent sources disagree beyond normal measurement noise. Shown, not scored, until a third source or Assay's own test settles it." },
   noref:{ word: "Unassayed", sub: "NO PUBLIC DATA", color: "var(--na)",   text: "No independent measurement yet. Run the live pack." },
   none: { word: "Not run",    sub: "NO DATA",      color: "var(--na)",   text: "Run both models first." }
 };
@@ -1294,12 +1295,13 @@ async function fetchScenarioFolder(){
    3. Every claim carries its source count, second-check status and archived evidence. */
 const NOISE = { index_points:1.5, accuracy:2, score_rel:5, cost_task:5, cost_correct:5, latency:5, out_tokens:5, total_tokens:5, output_speed:5 };
 const RANKV = { ok:3, part:2, bad:1 };
-function tolOf(c){ const t = Number(c.ref && c.ref.tol); return c.ref && c.ref.tol !== undefined && isFinite(t) && t >= 0 ? t : (NOISE[c.metric] ?? 2); }
+function tolOf(c, ref){ const r = ref || c.ref; const t = Number(r && r.tol); return r && r.tol !== undefined && isFinite(t) && t >= 0 ? t : (NOISE[c.metric] ?? 2); }
 function stepKey(point, claimed){ if(point < 0) return "bad"; const r = point / claimed; return r >= .8 ? "ok" : r >= .4 ? "part" : "bad"; }
 function claimKindOf(c){ return c.kind || (c.scope === "outside" ? "stress" : /^implied/i.test(c.claimedBy || "") ? "hypothesis" : "vendor"); }
-function refPublishers(sc, c){
-  const ids = (c.ref && c.ref.sources) || [];
-  return [...new Set(ids.map(id => ((sc && sc.sources) || []).find(s => s.id === id)).filter(Boolean).map(s => s.publisher || s.label))];
+function sourcePub(sc, id){ const s = ((sc && sc.sources) || []).find(x => x.id === id); return s ? (s.publisher || s.label) : ""; }
+function refPublishers(sc, c, ref){
+  const ids = ((ref || c.ref) && (ref || c.ref).sources) || [];
+  return [...new Set(ids.map(id => sourcePub(sc, id)).filter(Boolean))];
 }
 /* The vendor quotes the very publisher Assay checks it against: the match is certain, so it is not independent proof. */
 function restatesSource(sc, c){
@@ -1316,16 +1318,18 @@ function purityAt(c, point, claimed, rankLike){
   if(rankLike) return point > 0 ? 1 : 0;
   return point < 0 ? 0 : Math.max(0, Math.min(1, point / claimed));
 }
-function judge(sc, c){
-  if(!c.ref) return { key:"noref", note: c.noRefNote || "No independent measurement yet." };
-  const point = delta(c.metric, Number(c.ref.baseline), Number(c.ref.candidate));
-  const claimed = Number(c.claimed), tol = tolOf(c);
+/* One measurement judged against the claim. ref = {baseline, candidate, tol?}. */
+function judgeOne(sc, c, ref){
+  const point = delta(c.metric, Number(ref.baseline), Number(ref.candidate));
+  const claimed = Number(c.claimed), tol = tolOf(c, ref);
   if(!isFinite(point)) return { key:"noref", note:"The reference numbers could not be compared." };
   const M = METRICS[c.metric] || {}, u = M.unit === "%" ? "%" : " points";
   let key, note, flag = "", ratio = NaN, band = "", lo, hi;
-  const rankLike = isRankClaim(c) || !(claimed > tol);
+  const rankLike = isRankClaim(c) || !!ref.directionOnly || !(claimed > tol);
   if(rankLike){
-    if(point > tol){ key = "ok"; ratio = 1; note = `A clear ${isRankClaim(c) ? "lead" : "gain"} of ${+point.toFixed(1)}${u}, beyond normal measurement noise (±${tol}${u}).`; }
+    if(ref.directionOnly && point > tol){ key = "ok"; ratio = 1; note = `The gap points the claim's way (${+point.toFixed(1)}${u}), beyond normal measurement noise (±${tol}${u}).`; }
+    else if(ref.directionOnly && point < -tol){ key = "bad"; note = `The gap points against the claim (${+point.toFixed(1)}${u}), beyond normal measurement noise (±${tol}${u}).`; }
+    else if(point > tol){ key = "ok"; ratio = 1; note = `A clear ${isRankClaim(c) ? "lead" : "gain"} of ${+point.toFixed(1)}${u}, beyond normal measurement noise (±${tol}${u}).`; }
     else if(point < -tol){ key = "bad"; note = `It is behind by ${+Math.abs(point).toFixed(1)}${u}, beyond normal measurement noise (±${tol}${u}).`; }
     else { key = "na"; note = `The measured gap of ${+point.toFixed(1)}${u} is inside normal measurement noise (±${tol}${u}), so neither the claim nor its opposite can be confirmed.`; }
     lo = hi = key === "ok" ? 1 : key === "bad" ? 0 : null;
@@ -1338,15 +1342,92 @@ function judge(sc, c){
     else if(kLo !== kHi){ const other = kLo === key ? kHi : kLo; band = `Borderline: within normal measurement noise (±${tol}${u}) it could read ${VERDICTS[other].word}.`; }
     lo = purityAt(c, point - tol, claimed, false); hi = purityAt(c, point + tol, claimed, false);
   }
-  if(/\bup to\b/i.test(c.text || "") && !c.ref.bestCase) note += " This is an \"up to\" claim, a best case; the reference is the typical measured case.";
-  if(c.guard){
-    const g = Number(c.guard.candidate) - Number(c.guard.baseline);
-    if(g <= -2){ flag = `${c.guard.label} fell from ${c.guard.baseline} to ${c.guard.candidate}, so the gain came with lower measured quality.`; if(key === "ok") key = "part"; if(lo !== null) lo = Math.min(lo, .79); if(hi !== null) hi = Math.min(hi, .79); }
-    else note += ` ${c.guard.label}: ${c.guard.baseline} → ${c.guard.candidate}.`;
+  return { key, note, flag, ratio, point, tol, band, lo, hi, rankLike };
+}
+/* ---------- Cross-checks (Dec 2026): more sources, and Assay's own test ----------
+   c.cross: extra independent measurements of the same claim, entered with their sources and
+     judged by the same rule (each may carry its own tol). comparable:false shows one without a vote;
+     direct:true marks a measurement on the claimed benchmark itself, which replaces a proxy reference;
+     directionOnly:true checks only which way the gap points, for sources that don't state the settings.
+   CROSS["scenario/claim"]: direction checks the watcher reads from free open feeds every day
+     (watch/cross-sources.json), e.g. the Epoch Capabilities Index for Intelligence Index claims.
+   OWN["scenario/claim"]: Assay's own weekly test on free API allowances (autotest/votes.json):
+     ok or bad when its 95% range for the gap excludes zero, na when it does not.
+   Combining: sources that disagree beyond noise (one says the claim held, another that it failed)
+   make the claim Split: shown, not scored. Assay's own test can break a Split, caps a stamp at
+   Plated when it clearly disagrees, and gives an "own test only" stamp at half weight when no
+   outside measurement exists. A claim that quotes the same publisher it is checked against is
+   scored once a different publisher confirms the direction. */
+let CROSS = {}, OWN = {};
+function setCrossContext(cross, own){ CROSS = (cross && cross.checks) || {}; OWN = (own && own.votes) || {}; }
+const DECISIVE = k => k === "ok" || k === "part" || k === "bad";
+function judge(sc, c){
+  const id = (sc && sc.id) + "/" + c.id;
+  const hand = (c.cross || []).filter(x => x && isFinite(Number(x.baseline)) && isFinite(Number(x.candidate)));
+  let primaryRef = c.ref, primaryPubs = c.ref ? refPublishers(sc, c) : [];
+  const usable = hand.filter(x => x.comparable !== false), direct = usable.find(x => x.direct);
+  const votes = [];
+  if(direct && (!c.ref || c.scope === "proxy")){
+    if(c.ref){ const vp = judgeOne(sc, c, c.ref); votes.push({ pub: primaryPubs.join(", "), key: vp.key, note: vp.note + " This is a proxy measure, so the direct measurement leads.", kind: "proxy", ref: c.ref }); }
+    primaryRef = direct; primaryPubs = [sourcePub(sc, direct.source)].filter(Boolean);
+  } else if(!c.ref && usable.length){ primaryRef = usable[0]; primaryPubs = [sourcePub(sc, usable[0].source)].filter(Boolean); }
+  hand.filter(x => x !== primaryRef).forEach(x => {
+    const vx = judgeOne(sc, c, x), pub = sourcePub(sc, x.source) || x.publisher || "Another source";
+    votes.push({ pub, key: x.comparable === false ? "noref" : vx.key, note: x.comparable === false ? (x.note || "Measured under different conditions, so it is shown without a vote.") : vx.note, kind: "hand", ref: x, comparable: x.comparable !== false });
+  });
+  (CROSS[id] || []).forEach(a => votes.push({ pub: a.publisher, key: a.key, note: a.note, kind: "auto", url: a.url, date: a.date, label: a.label }));
+  let v;
+  if(!primaryRef){
+    const firstVote = votes.find(x => x.kind === "auto" && (DECISIVE(x.key) || x.key === "na"));
+    v = firstVote ? { key: firstVote.key, note: firstVote.note, rankLike: true, ratio: firstVote.key === "ok" ? 1 : 0, point: NaN, lo: firstVote.key === "ok" ? 1 : firstVote.key === "bad" ? 0 : null, hi: firstVote.key === "ok" ? 1 : firstVote.key === "bad" ? 0 : null, fromAuto: true }
+      : { key:"noref", note: c.noRefNote || "No independent measurement yet." };
+    if(v.fromAuto) votes.splice(votes.indexOf(firstVote), 1);
+    primaryPubs = v.fromAuto ? [firstVote.pub] : [];
+  } else {
+    v = judgeOne(sc, c, primaryRef);
+    if(v.key !== "noref"){
+      if(/\bup to\b/i.test(c.text || "") && !primaryRef.bestCase) v.note += " This is an \"up to\" claim, a best case; the reference is the typical measured case.";
+      if(c.guard){
+        const g = Number(c.guard.candidate) - Number(c.guard.baseline);
+        if(g <= -2){ v.flag = `${c.guard.label} fell from ${c.guard.baseline} to ${c.guard.candidate}, so the gain came with lower measured quality.`; if(v.key === "ok") v.key = "part"; if(v.lo !== null) v.lo = Math.min(v.lo, .79); if(v.hi !== null) v.hi = Math.min(v.hi, .79); }
+        else v.note += ` ${c.guard.label}: ${c.guard.baseline} → ${c.guard.candidate}.`;
+      }
+    }
   }
-  const pubs = refPublishers(sc, c), restates = restatesSource(sc, c), kind = claimKindOf(c);
-  const counted = kind === "vendor" && !restates && key !== "na";
-  return { key, note, flag, ratio, point, tol, band, lo, hi, pubs, restates, kind, counted, rankLike };
+  v.votes = votes;
+  /* Sources that disagree beyond noise: the claim is split. */
+  const keys = [v.key, ...votes.filter(x => x.kind !== "proxy").map(x => x.key)].filter(DECISIVE);
+  const pro = keys.some(k => k === "ok" || k === "part"), con = keys.includes("bad");
+  if(pro && con){ v.split = true; v.splitFrom = v.key; v.key = "na"; v.note += " Independent sources disagree beyond normal measurement noise, so the verdict is split."; }
+  else if(DECISIVE(v.key)) v.agree = 1 + votes.filter(x => x.kind !== "proxy" && DECISIVE(x.key)).length;
+  /* Assay's own test. */
+  const own = OWN[id];
+  if(own && own.key){
+    v.own = own;
+    if(own.key === "ok" || own.key === "bad"){
+      if(v.split){
+        v.split = false; v.tieBroken = true;
+        const side = own.key === "ok" ? [v.splitFrom, ...votes.map(x => x.key)].find(k => k === "ok" || k === "part") : "bad";
+        v.key = side || own.key; v.rankLike = true; v.ratio = v.key === "ok" ? 1 : v.key === "part" ? .6 : 0; v.lo = v.hi = null;
+        v.note += ` Assay's own test breaks the tie: it points ${own.key === "ok" ? "the claim's way" : "against the claim"}.`;
+      } else if(v.key === "noref"){
+        v.key = own.key; v.ownOnly = true; v.rankLike = true; v.ratio = own.key === "ok" ? 1 : 0; v.point = Number(own.diff); v.weight = .5;
+        v.lo = v.hi = own.key === "ok" ? 1 : 0;
+        v.note = `No outside measurement yet. Assay's own test ${own.key === "ok" ? "points the claim's way" : "points against the claim"}, so it is scored at half weight.`;
+      } else if((v.key === "ok" || v.key === "part") && own.key === "bad"){
+        v.key = "part"; v.ownDisagrees = true;
+        if(v.lo !== null && v.lo !== undefined) v.lo = Math.min(v.lo, .79); if(v.hi !== null && v.hi !== undefined) v.hi = Math.min(v.hi, .79);
+        v.flag = (v.flag ? v.flag + " " : "") + "Assay's own test clearly points the other way, so the stamp is capped at Plated.";
+      }
+    }
+  }
+  const restates = restatesSource(sc, c), kind = claimKindOf(c);
+  const independentConfirm = restates && (votes.some(x => x.kind !== "proxy" && DECISIVE(x.key) && x.key === v.key) || (v.own && v.own.key === v.key && DECISIVE(v.key)));
+  v.primaryPubs = primaryPubs;
+  v.pubs = [...new Set([...primaryPubs, ...votes.filter(x => x.kind !== "proxy" && x.key !== "noref").map(x => x.pub)].filter(Boolean))];
+  v.restates = restates && !independentConfirm; v.restatesConfirmed = !!independentConfirm; v.kind = kind;
+  v.counted = kind === "vendor" && !v.restates && v.key !== "na" && v.key !== "noref";
+  return v;
 }
 /* Purity of one claim for the karat: share of its promise delivered, 0 to 1. Null when not scored. */
 function scoredPurity(v, which){
@@ -1359,19 +1440,29 @@ function scoredPurity(v, which){
   if(v.flag) p = Math.min(p, .79);
   return p;
 }
-/* Karat with its noise range and the number of claims scored. */
+/* Karat with its noise range and the number of claims scored. Own-test-only stamps count at half weight. */
 function karatStats(vs){
-  const pick = w => vs.map(v => scoredPurity(v, w)).filter(p => p !== null);
+  const pick = w => vs.map(v => ({ p: scoredPurity(v, w), wt: (v && v.weight) || 1 })).filter(o => o.p !== null);
   const mid = pick(), lo = pick("lo"), hi = pick("hi");
-  const k = a => a.length ? Math.round(24 * a.reduce((x, y) => x + y, 0) / a.length) : null;
+  const k = a => { const W = a.reduce((s, o) => s + o.wt, 0); return W ? Math.round(24 * a.reduce((s, o) => s + o.p * o.wt, 0) / W) : null; };
   return { k: k(mid), lo: k(lo), hi: k(hi), n: mid.length };
 }
 const MIN_RANKED = 8;
+const VWORD = { ok:"held", part:"partly held", bad:"failed", na:"too close to call", noref:"shown without a vote" };
 function trustNotes(sc, c, v){
   const out = [];
-  if(v.restates) out.push(`The vendor quotes ${v.pubs[0]}, the same source this check uses, so it is shown but not scored.`);
-  else if(v.pubs && v.pubs.length === 1 && v.key !== "noref") out.push(`One independent source (${v.pubs[0]}). A second publisher would make this verdict firmer.`);
-  else if(v.pubs && v.pubs.length > 1) out.push(`${v.pubs.length} independent sources: ${v.pubs.join(", ")}.`);
+  if(v.restates) out.push(`The vendor quotes ${v.pubs[0]}, the same source this check uses, so it is shown but not scored until another publisher confirms it.`);
+  else if(v.restatesConfirmed) out.push(`The vendor quotes ${refPublishers(sc, c)[0]}, but another publisher or Assay's own test confirms it, so it is scored.`);
+  if(v.split) out.push(`Sources disagree: ${[(v.primaryPubs || v.pubs)[0] + " says the claim " + VWORD[v.splitFrom]].concat((v.votes || []).filter(x => DECISIVE(x.key)).map(x => `${x.pub} says it ${VWORD[x.key]}`)).join("; ")}. Split claims are not scored.`);
+  else if(v.agree > 1) out.push(`Checked against ${v.agree} independent measurements: ${v.pubs.join(", ")}.`);
+  else if(v.tieBroken) out.push(`Sources disagreed: ${[(v.primaryPubs || v.pubs)[0] + " says the claim " + VWORD[v.splitFrom]].concat((v.votes || []).filter(x => DECISIVE(x.key)).map(x => `${x.pub} says it ${VWORD[x.key]}`)).join("; ")}. Assay's own test broke the tie.`);
+  else if(!v.restates && DECISIVE(v.key) && !(v.votes || []).some(x => x.kind !== "proxy" && DECISIVE(x.key)) && (v.votes || []).some(x => x.kind !== "proxy" && x.key === "na")) out.push(`Only ${(v.primaryPubs || v.pubs).join(", ")} settles it; the other source${(v.votes || []).filter(x => x.kind !== "proxy" && x.key !== "noref").length > 1 ? "s" : ""} can't confirm or refute it.`);
+  else if(!v.restates && v.pubs && v.pubs.length === 1 && v.key !== "noref") out.push(`One independent source (${v.pubs[0]}). A second publisher would make this verdict firmer.`);
+  (v.votes || []).forEach(x => { if(!(v.split || v.tieBroken) || !DECISIVE(x.key)) out.push(`${x.pub}${x.kind === "auto" ? " (read automatically" + (x.date ? " " + x.date : "") + ")" : ""}: ${x.note}`); });
+  if(v.own){
+    const o = v.own, gap = isFinite(Number(o.diff)) ? `${Number(o.diff) > 0 ? "+" : ""}${(+o.diff).toFixed(1)} points (95% range ${(+o.lo).toFixed(1)} to ${(+o.hi).toFixed(1)})` : "";
+    out.push(`Assay's own test, ${o.round || "latest round"}, ${o.n} shared questions on free API access: ${gap}. ${o.key === "ok" ? "It points the claim's way." : o.key === "bad" ? "It points against the claim." : "Inconclusive, so it does not vote."}`);
+  }
   const chk = c.secondCheck || sc.secondCheck;
   out.push(chk && chk.by ? `Second-checked by ${chk.by}${chk.date ? " on " + chk.date : ""}.` : "Second check pending: one person has prepared this verdict.");
   return out;
@@ -1640,6 +1731,8 @@ async function fetchAutomation(){
   const rd = runDateOf(autoResults); if(rd && !editionDateTouched) $("#rp-date").value = rd;
   try{ const r = await fetch("watch/known-models.json", { cache: "no-store" }); if(r.ok){ const k = await r.json(); knownRemote = k.models || []; } }catch(e){}
   try{ const r = await fetch("watch/verdict-ledger.json", { cache: "no-store" }); if(r.ok) reuseLedger = await r.json(); }catch(e){}
+  /* Extra sources read automatically by the watcher, and Assay's own weekly test. */
+  try{ const [cr, ow] = await Promise.all(["watch/cross-sources.json", "autotest/votes.json"].map(f => fetch(f, { cache: "no-store" }).then(x => x.ok ? x.json() : null).catch(() => null))); setCrossContext(cr, ow); }catch(e){}
   renderAutoStatus();
   if(typeof renderScenarios === "function") renderScenarios();
 }
@@ -2506,7 +2599,7 @@ window.addEventListener("scroll", () => {
   requestAnimationFrame(() => { toTop.classList.toggle("show", window.scrollY > 400); topTick = false; });
 }, { passive: true });
 
-window.Assay = { judge, karatStats, trustNotes, restatesSource, tolOf, claimChecked, modelVersion, isNewerModel, isReleaseId, conditionsOf, conditionFingerprint, reuseStatus, setReuseContext: (ledger, known) => { reuseLedger = ledger; reuseKnown = known; }, setKey: (id, k) => { keys[id] = k; }, addScenarios, extractClaims, buildDraftScenario, listModels, isChatModel, guessPredecessor, runScenarioHeadless, buildReport, refVerdict, scenarios: () => scenarios, loadScenario, grade, compare, verdictFor, summary, agg, delta, wilson, state: () => state, loadDemo, startRun, STARTER_TASKS };
+window.Assay = { judge, judgeOne, setCrossContext, karatStats, trustNotes, restatesSource, tolOf, claimChecked, modelVersion, isNewerModel, isReleaseId, conditionsOf, conditionFingerprint, reuseStatus, setReuseContext: (ledger, known) => { reuseLedger = ledger; reuseKnown = known; }, setKey: (id, k) => { keys[id] = k; }, addScenarios, extractClaims, buildDraftScenario, listModels, isChatModel, guessPredecessor, runScenarioHeadless, buildReport, refVerdict, scenarios: () => scenarios, loadScenario, grade, compare, verdictFor, summary, agg, delta, wilson, state: () => state, loadDemo, startRun, STARTER_TASKS };
 })();
 </script>
 </body>

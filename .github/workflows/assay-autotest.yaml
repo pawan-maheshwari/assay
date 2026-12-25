@@ -1,0 +1,48 @@
+name: Assay own test
+
+# Assay's own weekly test on free API allowances. Free: no card, no paid keys.
+# A round is one ISO week. Each daily run asks up to the daily budget per model and resumes the
+# next day; the finished round is published to autotest/results/, autotest/latest.json and
+# autotest/votes.json, which the verdicts read. Questions never leave the runner: the bank is
+# encrypted in the repo and opened in memory with the AUTOTEST_KEY secret.
+#
+# Secrets (Settings > Secrets and variables > Actions):
+#   AUTOTEST_KEY    opens the question bank (required)
+#   GEMINI_API_KEY  a free Google AI Studio key (no card needed)
+# With a secret missing, the run records why and stops. Nothing fails, nothing is charged.
+
+on:
+  schedule:
+    - cron: "15 5 * * *"   # daily 05:15 UTC, after the 03:30 release watch
+  workflow_dispatch: {}
+
+permissions:
+  contents: write
+
+concurrency:
+  group: assay-autotest
+  cancel-in-progress: false
+
+jobs:
+  own-test:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+      - name: Run this week's questions
+        env:
+          AUTOTEST_KEY: ${{ secrets.AUTOTEST_KEY }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: node autotest/run.mjs
+      - name: Publish results
+        run: |
+          git config user.name "assay-bot"
+          git config user.email "assay-bot@users.noreply.github.com"
+          git add autotest
+          git diff --cached --quiet && exit 0
+          git commit -m "Assay own test $(date -u +%F)"
+          for i in 1 2 3; do git pull --rebase --quiet && git push && exit 0; sleep 10; done
+          exit 1

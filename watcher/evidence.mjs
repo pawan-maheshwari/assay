@@ -4,7 +4,7 @@
 //    snapshot are sent to the Wayback Machine's public "Save Page Now" endpoint, a few per run,
 //    so launch-day pages that later change can still be checked against what Assay read.
 // 2. Queue: writes watch/recheck-queue.json, the claims that still need a person: no independent
-//    data yet, too close to call, cleared verdicts awaiting a second check, flagged verdicts and drafts.
+//    data yet, sources that disagree (Split), too close to call, cleared verdicts awaiting a second check, flagged verdicts and drafts.
 import fs from "node:fs/promises";
 import path from "node:path";
 
@@ -58,12 +58,13 @@ export async function archiveEvidence({ A, ROOT, TODAY, log, maxSaves = 8, maxLo
 }
 
 export async function writeRecheckQueue({ A, ROOT, TODAY, needsReview, drafts }) {
-  const q = { schema: "assay-recheck/1", generated: TODAY, noData: [], tooClose: [], secondCheck: [], needsReview: needsReview.map(x => ({ key: x.key, status: x.status, reasons: x.reasons })), drafts: [] };
+  const q = { schema: "assay-recheck/1", generated: TODAY, noData: [], split: [], tooClose: [], secondCheck: [], needsReview: needsReview.map(x => ({ key: x.key, status: x.status, reasons: x.reasons })), drafts: [] };
   for (const sc of A.scenarios()) {
     if (sc.status === "draft") { q.drafts.push(sc.id); continue; }
     for (const c of sc.claims) {
       const v = A.refVerdict(sc, c), key = sc.id + "/" + c.id, item = { key, claim: c.text };
       if (v.key === "noref") q.noData.push(item);
+      else if (v.split) q.split.push(Object.assign(item, { why: v.note }));
       else if (v.key === "na") q.tooClose.push(Object.assign(item, { why: v.note }));
       if (v.key !== "noref" && !(c.secondCheck || sc.secondCheck)) q.secondCheck.push(key);
     }
@@ -77,6 +78,7 @@ export async function writeRecheckQueue({ A, ROOT, TODAY, needsReview, drafts })
   const list = (t, a, f) => a.length ? `\n### ${t} (${a.length})\n` + a.slice(0, 40).map(f).join("\n") + (a.length > 40 ? `\n- …and ${a.length - 40} more` : "") + "\n" : "";
   const body = `Re-check queue from the Assay watcher, ${TODAY}. Everything here is free to fix: it needs a person and public sources, not API spend.\n`
     + list("No independent data yet: look for a new independent measurement", q.noData, x => `- \`${x.key}\` ${x.claim}`)
+    + list("Sources disagree (Split): a third source or Assay's own test may settle it", q.split, x => `- \`${x.key}\` ${x.claim}`)
     + list("Too close to call: a second publisher or a larger sample may settle it", q.tooClose, x => `- \`${x.key}\` ${x.claim}`)
     + list("Flagged for re-review by reuse control", q.needsReview, x => `- \`${x.key}\` (${x.status}) ${x.reasons.join(" ")}`)
     + list("Draft scenarios waiting for review", q.drafts, x => `- \`${x}\``)

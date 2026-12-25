@@ -11,6 +11,7 @@ import { fileURLToPath } from "node:url";
 import { JSDOM } from "jsdom";
 import { writeAnnouncements } from "./announce.mjs";
 import { archiveEvidence, writeRecheckQueue } from "./evidence.mjs";
+import { updateCrossSources } from "./sources.mjs";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const cfg = JSON.parse(await fs.readFile(path.join(ROOT, "watcher/config.json"), "utf8"));
@@ -44,6 +45,12 @@ const A = w.Assay;
 const index = await readJSON("scenarios/index.json", { scenarios: [] });
 const files = await Promise.all(index.scenarios.map(f => readJSON("scenarios/" + f, null)));
 A.addScenarios(files.filter(Boolean));
+
+// Extra independent sources (open feeds, no keys) and Assay's own weekly test, so every verdict
+// below is judged against all of them. A failed feed keeps its last good checks.
+let crossOut = null;
+try { crossOut = await updateCrossSources({ A, ROOT, TODAY, log }); } catch (e) { warn(`cross-source feed failed: ${e.message}`); crossOut = await readJSON("watch/cross-sources.json", null); }
+A.setCrossContext(crossOut, await readJSON("autotest/votes.json", null));
 
 // 1. Detect new models.
 log(`trigger: ${TRIGGER}${FULL ? " (full audit)" : " (new releases only)"}, ${LIVE ? "live tests on" : "desk audit, no API calls"}`);
