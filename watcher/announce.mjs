@@ -13,7 +13,7 @@ import path from "node:path";
 const SITE = "https://world-of-ai.co.in/assay.html";
 const FEED_URL = "https://pawan-maheshwari.github.io/assay/watch/announcements.xml";
 const VENDOR = { anthropic: "Anthropic", openai: "OpenAI", gemini: "Google", google: "Google" };
-const WORD = { ok: "Hallmarked", part: "Plated", bad: "Fool's gold", noref: "Unassayed" };
+const WORD = { ok: "Hallmarked", part: "Plated", bad: "Fool's gold", na: "Too close to call", noref: "Unassayed" };
 const MAX_POSTS = 60;
 
 // claude-opus-5-5 -> Claude Opus 5.5, gpt-6.2-sol -> GPT-6.2 Sol, gemini-4-argon -> Gemini 4 Argon
@@ -44,7 +44,7 @@ function auditPost(A, sc, today) {
   const [tName, tBase] = String(sc.title || "").split(/\s+against\s+/i);
   const name = tName || prettyModel(cand.modelId);
   const baseName = tBase || prettyModel(base.modelId) || "its predecessor";
-  const parts = ["ok", "part", "bad"].filter(k => tally[k]).map(k => `${tally[k]} ${WORD[k]}`);
+  const parts = ["ok", "part", "bad", "na"].filter(k => tally[k]).map(k => `${tally[k]} ${WORD[k]}`);
 
   // A later per-claim re-check produces an "audit updated" post.
   const last = (sc.claims || []).reduce((d, c) => String(c.checked || "") > d ? c.checked : d, String(sc.checked || today));

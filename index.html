@@ -702,7 +702,7 @@ const VERDICTS = {
   ok:   { word: "Hallmarked", sub: "VERIFIED",     color: "var(--ok)",   text: "Delivered at least 80% of the claim." },
   part: { word: "Plated",     sub: "PARTLY TRUE",  color: "var(--part)", text: "Delivered 40–80%, or the gain cost accuracy." },
   bad:  { word: "Fool's gold",sub: "MARKETING",    color: "var(--bad)",  text: "Under 40% of the claim, or it got worse." },
-  na:   { word: "Unassayed",  sub: "INCONCLUSIVE", color: "var(--na)",   text: "The change is within noise. Add tasks or repeats." },
+  na:   { word: "Too close",  sub: "WITHIN NOISE", color: "var(--na)",   text: "The gap is within normal measurement noise, so it can't be confirmed or refuted. Not scored." },
   noref:{ word: "Unassayed", sub: "NO PUBLIC DATA", color: "var(--na)",   text: "No independent measurement yet. Run the live pack." },
   none: { word: "Not run",    sub: "NO DATA",      color: "var(--na)",   text: "Run both models first." }
 };
@@ -1284,21 +1284,99 @@ async function fetchScenarioFolder(){
     renderScenarios();
   }catch(e){ /* no scenarios folder next to the page; built-in set is used */ }
 }
-function refVerdict(sc, c){
-  if(!c.ref) return { key: "noref", note: c.noRefNote || VERDICTS.noref.text };
+/* ---------- Accuracy rules (Dec 2026 review) ----------
+   1. Noise band: each metric has a normal measurement tolerance (override per claim with ref.tol).
+      A claimed gain no bigger than the band, or a rank claim ("leads", "tops", "edges"), only needs
+      the right order beyond noise. A margin claim whose noise band reaches from Fool's gold to
+      Hallmarked is stamped "Too close" (key na) and left out of the karat.
+   2. Karat counts vendor claims only: stress tests, hypotheses and claims that quote the same
+      publisher they are checked against are shown but not scored.
+   3. Every claim carries its source count, second-check status and archived evidence. */
+const NOISE = { index_points:1.5, accuracy:2, score_rel:5, cost_task:5, cost_correct:5, latency:5, out_tokens:5, total_tokens:5, output_speed:5 };
+const RANKV = { ok:3, part:2, bad:1 };
+function tolOf(c){ const t = Number(c.ref && c.ref.tol); return c.ref && c.ref.tol !== undefined && isFinite(t) && t >= 0 ? t : (NOISE[c.metric] ?? 2); }
+function stepKey(point, claimed){ if(point < 0) return "bad"; const r = point / claimed; return r >= .8 ? "ok" : r >= .4 ? "part" : "bad"; }
+function claimKindOf(c){ return c.kind || (c.scope === "outside" ? "stress" : /^implied/i.test(c.claimedBy || "") ? "hypothesis" : "vendor"); }
+function refPublishers(sc, c){
+  const ids = (c.ref && c.ref.sources) || [];
+  return [...new Set(ids.map(id => ((sc && sc.sources) || []).find(s => s.id === id)).filter(Boolean).map(s => s.publisher || s.label))];
+}
+/* The vendor quotes the very publisher Assay checks it against: the match is certain, so it is not independent proof. */
+function restatesSource(sc, c){
+  if(!c.ref) return false;
+  if(c.ref.restates !== undefined) return !!c.ref.restates;
+  const pubs = refPublishers(sc, c);
+  if(pubs.length !== 1) return false;
+  const p = pubs[0].toLowerCase(), t = String(c.text || "").toLowerCase();
+  return t.includes(p) || (p === "artificial analysis" && /intelligence index/.test(t));
+}
+function isRankClaim(c){ return c.form === "rank"; }
+function purityAt(c, point, claimed, rankLike){
+  if(!isFinite(point)) return null;
+  if(rankLike) return point > 0 ? 1 : 0;
+  return point < 0 ? 0 : Math.max(0, Math.min(1, point / claimed));
+}
+function judge(sc, c){
+  if(!c.ref) return { key:"noref", note: c.noRefNote || "No independent measurement yet." };
   const point = delta(c.metric, Number(c.ref.baseline), Number(c.ref.candidate));
-  const claimed = Number(c.claimed);
-  let key, note, flag = "", ratio = NaN;
-  if(!isFinite(point)) return { key: "noref", note: "The reference numbers could not be compared." };
-  if(point < 0){ key = "bad"; note = "It moved the wrong way."; }
-  else { ratio = point / claimed; key = ratio >= .8 ? "ok" : ratio >= .4 ? "part" : "bad"; note = "Delivered " + Math.round(ratio * 100) + "% of the claimed improvement."; }
+  const claimed = Number(c.claimed), tol = tolOf(c);
+  if(!isFinite(point)) return { key:"noref", note:"The reference numbers could not be compared." };
+  const M = METRICS[c.metric] || {}, u = M.unit === "%" ? "%" : " points";
+  let key, note, flag = "", ratio = NaN, band = "", lo, hi;
+  const rankLike = isRankClaim(c) || !(claimed > tol);
+  if(rankLike){
+    if(point > tol){ key = "ok"; ratio = 1; note = `A clear ${isRankClaim(c) ? "lead" : "gain"} of ${+point.toFixed(1)}${u}, beyond normal measurement noise (±${tol}${u}).`; }
+    else if(point < -tol){ key = "bad"; note = `It is behind by ${+Math.abs(point).toFixed(1)}${u}, beyond normal measurement noise (±${tol}${u}).`; }
+    else { key = "na"; note = `The measured gap of ${+point.toFixed(1)}${u} is inside normal measurement noise (±${tol}${u}), so neither the claim nor its opposite can be confirmed.`; }
+    lo = hi = key === "ok" ? 1 : key === "bad" ? 0 : null;
+  } else {
+    key = stepKey(point, claimed);
+    const kLo = stepKey(point - tol, claimed), kHi = stepKey(point + tol, claimed);
+    if(point >= 0) ratio = point / claimed;
+    note = point < 0 ? "It moved the wrong way." : "Delivered " + Math.round(ratio * 100) + "% of the claimed improvement.";
+    if(RANKV[kHi] - RANKV[kLo] >= 2){ key = "na"; note += ` With normal measurement noise (±${tol}${u}) it could be anything from Fool's gold to Hallmarked, so it is too close to call.`; }
+    else if(kLo !== kHi){ const other = kLo === key ? kHi : kLo; band = `Borderline: within normal measurement noise (±${tol}${u}) it could read ${VERDICTS[other].word}.`; }
+    lo = purityAt(c, point - tol, claimed, false); hi = purityAt(c, point + tol, claimed, false);
+  }
+  if(/\bup to\b/i.test(c.text || "") && !c.ref.bestCase) note += " This is an \"up to\" claim, a best case; the reference is the typical measured case.";
   if(c.guard){
     const g = Number(c.guard.candidate) - Number(c.guard.baseline);
-    if(g <= -2){ flag = `${c.guard.label} fell from ${c.guard.baseline} to ${c.guard.candidate}, so the gain came with lower measured quality.`; if(key === "ok") key = "part"; }
+    if(g <= -2){ flag = `${c.guard.label} fell from ${c.guard.baseline} to ${c.guard.candidate}, so the gain came with lower measured quality.`; if(key === "ok") key = "part"; if(lo !== null) lo = Math.min(lo, .79); if(hi !== null) hi = Math.min(hi, .79); }
     else note += ` ${c.guard.label}: ${c.guard.baseline} → ${c.guard.candidate}.`;
   }
-  return { key, note, flag, ratio, point };
+  const pubs = refPublishers(sc, c), restates = restatesSource(sc, c), kind = claimKindOf(c);
+  const counted = kind === "vendor" && !restates && key !== "na";
+  return { key, note, flag, ratio, point, tol, band, lo, hi, pubs, restates, kind, counted, rankLike };
 }
+/* Purity of one claim for the karat: share of its promise delivered, 0 to 1. Null when not scored. */
+function scoredPurity(v, which){
+  if(!v || !v.counted || v.key === "noref" || v.key === "na") return null;
+  if(which === "lo" && v.lo !== undefined && v.lo !== null) return v.lo;
+  if(which === "hi" && v.hi !== undefined && v.hi !== null) return v.hi;
+  if(v.rankLike) return v.key === "ok" ? 1 : v.key === "part" ? .79 : 0;
+  if(!isFinite(v.ratio) || v.point < 0) return 0;
+  let p = Math.max(0, Math.min(1, v.ratio));
+  if(v.flag) p = Math.min(p, .79);
+  return p;
+}
+/* Karat with its noise range and the number of claims scored. */
+function karatStats(vs){
+  const pick = w => vs.map(v => scoredPurity(v, w)).filter(p => p !== null);
+  const mid = pick(), lo = pick("lo"), hi = pick("hi");
+  const k = a => a.length ? Math.round(24 * a.reduce((x, y) => x + y, 0) / a.length) : null;
+  return { k: k(mid), lo: k(lo), hi: k(hi), n: mid.length };
+}
+const MIN_RANKED = 8;
+function trustNotes(sc, c, v){
+  const out = [];
+  if(v.restates) out.push(`The vendor quotes ${v.pubs[0]}, the same source this check uses, so it is shown but not scored.`);
+  else if(v.pubs && v.pubs.length === 1 && v.key !== "noref") out.push(`One independent source (${v.pubs[0]}). A second publisher would make this verdict firmer.`);
+  else if(v.pubs && v.pubs.length > 1) out.push(`${v.pubs.length} independent sources: ${v.pubs.join(", ")}.`);
+  const chk = c.secondCheck || sc.secondCheck;
+  out.push(chk && chk.by ? `Second-checked by ${chk.by}${chk.date ? " on " + chk.date : ""}.` : "Second check pending: one person has prepared this verdict.");
+  return out;
+}
+function refVerdict(sc, c){ return judge(sc, c); }
 /* ---------- Reuse control ----------
    A verdict is a verification: true for the exact conditions it was measured under.
    Reuse is a separate authorisation, recomputed on every run: a verdict is cleared for reuse
@@ -1903,7 +1981,7 @@ function coverArt(rows){
 }
 
 function donut(counts){
-  const keys = ["ok", "part", "bad", "noref"], total = keys.reduce((s, k) => s + (counts[k] || 0), 0) || 1;
+  const keys = ["ok", "part", "bad", "na", "noref"], total = keys.reduce((s, k) => s + (counts[k] || 0), 0) || 1;
   let a = -Math.PI / 2; const R = 70, r = 44, cx = 90, cy = 90;
   const segs = keys.map(k => {
     const v = counts[k] || 0; if(!v) return "";
@@ -1978,6 +2056,7 @@ function buildReport(){
     const tail = [];
     if(part) tail.push(`${part} held only in part`);
     if(bad) tail.push(`${bad} fell short`);
+    if(counts.na) tail.push(`${counts.na} ${counts.na === 1 ? "was" : "were"} too close to call`);
     headline += tail.length ? `; ${tail.join(" and ")}` : "";
     headline += ".";
   } else headline = "No vendor claim has independent data yet; the live test packs are ready to produce it.";
@@ -2025,7 +2104,7 @@ function buildReport(){
       <div><h3>Evidence base</h3><p>${D.reg.length} sources: ${stypes.vendor || 0} vendor announcements and pricing pages, ${stypes.independent || 0} independent measurements, and ${stypes.secondary || 0} secondary reports used where no primary figure was available. Every number carries a numbered citation.</p></div>
     </div>
     <div class="exhibit"><div class="xl">Verdict key</div><h3>How much of the claimed improvement independent data confirms</h3>
-      <div class="vkey">${["ok", "part", "bad", "noref"].map(k => `<div>${vbadge(k, NaN)}<p class="rnote">${esc(k === "part" ? "Delivered 40–79%, or delivered in full but measured quality fell." : VERDICTS[k].text)}</p></div>`).join("")}</div>
+      <div class="vkey">${["ok", "part", "bad", "na", "noref"].map(k => `<div>${vbadge(k, NaN)}<p class="rnote">${esc(k === "part" ? "Delivered 40–79%, or delivered in full but measured quality fell." : VERDICTS[k].text)}</p></div>`).join("")}</div>
       <div class="xs">Solid badges are vendor claims. Outlined badges are Assay stress tests (marked Held or Reversed) and hypotheses; they are never counted against the vendor.</div></div>
     <div><h3>Contents</h3><ol class="rlist toc"><li>Executive summary</li><li>The evidence at a glance</li><li>Market context</li>${D.chapters.map(c => `<li>${esc(c.sc.vendor)}: ${esc(c.sc.title)}${c.sc.status === "draft" ? " (draft)" : ""}</li>`).join("")}${D.lab ? "<li>Our lab run</li>" : ""}<li>Methodology and limitations</li><li>Sources</li></ol></div>
   </section>`);
@@ -2063,7 +2142,7 @@ function buildReport(){
       <div class="rnote">${esc(r.c.claimedBy || sc.vendor)}. ${claimed > 0 ? `Claimed: ${esc(phrase(r.c.metric, claimed))}${r.c.ref && isFinite(r.v.point) ? `. Independent data: ${esc(phrase(r.c.metric, r.v.point))}` : ""}.` : "No figure that can be tested directly."}</div>
       ${r.c.ref && isFinite(r.v.point) && claimed > 0 ? gauge({ point: r.v.point, lo: NaN, hi: NaN }, claimed, M.unit, r.v.key, r.c.metric) : ""}
       <div class="rnote">${r.c.ref ? `Published figures: ${esc(refText(r.c.ref))}. ${esc(r.c.ref.note || "")}${citeTag(r.refs)} ` : `${esc(r.v.note)} `}${r.c.scopeNote ? esc(r.c.scopeNote) : ""}</div>
-      ${r.v.flag ? `<div class="rnote" style="color:#C2366B">${esc(r.v.flag)}</div>` : ""}${reuseLine(sc, r.c, r.v)}</div></div>`; }).join("");
+      ${r.v.flag ? `<div class="rnote" style="color:#C2366B">${esc(r.v.flag)}</div>` : ""}${r.v.band ? `<div class="rnote">${esc(r.v.band)}</div>` : ""}${r.c.ref ? `<div class="rnote">${esc(trustNotes(sc, r.c, r.v).join(" "))}</div>` : ""}${reuseLine(sc, r.c, r.v)}</div></div>`; }).join("");
     const soWhat = ch.claims.some(r => r.kind === "stress" && r.v.key === "bad") ? "The claim holds under the vendor's stated conditions but not outside them. Pin the setting you deploy in your contract or configuration, and test at that setting."
       : ch.claims.some(r => r.c.scope === "proxy" && r.v.key === "bad") ? "The headline figure comes from a single customer's evaluation; independent data shows a much smaller gain. Treat it as an upper bound and measure on your own workload."
       : ch.claims.some(r => r.v.flag) ? "The saving is real, but part of it came with lower measured quality. Check your own quality bar before switching."
@@ -2092,12 +2171,15 @@ function buildReport(){
     <h2>Every verdict follows the same six steps, and every number traces back to a source.</h2>
     <div class="exhibit"><div class="xl">Exhibit ${X()}</div><h3>The Assay validation pipeline</h3>${methodDiagram()}</div>
     <table class="rtable"><thead><tr><th>Rule, applied in order</th><th>Verdict</th></tr></thead><tbody>
-      <tr><td>Live runs only: the 95% bootstrap range crosses zero</td><td>${vpill("na")}</td></tr>
+      <tr><td>Live runs: the 95% bootstrap range crosses zero. Desk audits: the gap sits inside the metric's normal measurement noise (±1.5 index points, ±2 benchmark points, ±5% for cost, speed and tokens, unless the claim sets its own), or the noise band spans Fool's gold to Hallmarked</td><td>${vpill("na")}</td></tr>
+      <tr><td>A rank claim ("leads", "tops", "edges"), or a claimed gain no bigger than the noise band: right order beyond noise</td><td>${vpill("ok")}</td></tr>
       <tr><td>The measure moved the wrong way</td><td>${vpill("bad")}</td></tr>
       <tr><td>80% or more of the claimed improvement delivered</td><td>${vpill("ok")}</td></tr>
       <tr><td>40% to 79% delivered, or 80%+ delivered while accuracy or the benchmark index fell by 2 points or more</td><td>${vpill("part")}</td></tr>
       <tr><td>Under 40% delivered</td><td>${vpill("bad")}</td></tr>
       <tr><td>No independent measurement exists</td><td>${vpill("noref")}</td></tr>
+      <tr><td>The vendor quotes the same publisher Assay checks against. The stamp is shown, but the claim is not scored, since the match is certain</td><td>Not scored</td></tr>
+      <tr><td>Only one independent publisher: flagged on the claim. Every verdict also shows whether a second person has checked it</td><td>Flagged</td></tr>
     </tbody></table>
     <p>Improvements are relative for cost, tokens, latency and speed, and absolute points for accuracy and benchmark indexes. Cost per task counts input tokens and all output tokens, including hidden reasoning, at list price. Vendor claims are tested as stated; stress tests re-run a claim outside the vendor's stated conditions and are reported separately. Live runs grade every answer automatically, repeat each task, and use a paired bootstrap over tasks with 800 resamples. Reference verdicts compare two published figures and carry no noise range.</p>
     <div class="sowhat"><b>Limitations</b>Independent benchmarks use their own task mixes, harnesses and effort settings, which may not match yours. Where no primary figure was published, secondary reporting is cited and labelled as such. Model IDs marked for confirmation, and draft scenarios extracted automatically from release notes, should be reviewed before decisions are made. This report was generated by Assay on ${esc(fmtDate(today()))}.</div>
@@ -2424,7 +2506,7 @@ window.addEventListener("scroll", () => {
   requestAnimationFrame(() => { toTop.classList.toggle("show", window.scrollY > 400); topTick = false; });
 }, { passive: true });
 
-window.Assay = { claimChecked, modelVersion, isNewerModel, isReleaseId, conditionsOf, conditionFingerprint, reuseStatus, setReuseContext: (ledger, known) => { reuseLedger = ledger; reuseKnown = known; }, setKey: (id, k) => { keys[id] = k; }, addScenarios, extractClaims, buildDraftScenario, listModels, isChatModel, guessPredecessor, runScenarioHeadless, buildReport, refVerdict, scenarios: () => scenarios, loadScenario, grade, compare, verdictFor, summary, agg, delta, wilson, state: () => state, loadDemo, startRun, STARTER_TASKS };
+window.Assay = { judge, karatStats, trustNotes, restatesSource, tolOf, claimChecked, modelVersion, isNewerModel, isReleaseId, conditionsOf, conditionFingerprint, reuseStatus, setReuseContext: (ledger, known) => { reuseLedger = ledger; reuseKnown = known; }, setKey: (id, k) => { keys[id] = k; }, addScenarios, extractClaims, buildDraftScenario, listModels, isChatModel, guessPredecessor, runScenarioHeadless, buildReport, refVerdict, scenarios: () => scenarios, loadScenario, grade, compare, verdictFor, summary, agg, delta, wilson, state: () => state, loadDemo, startRun, STARTER_TASKS };
 })();
 </script>
 </body>
