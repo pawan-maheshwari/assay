@@ -10,6 +10,7 @@ import http from "node:http";
 import { fileURLToPath } from "node:url";
 import { JSDOM } from "jsdom";
 import { writeAnnouncements } from "./announce.mjs";
+import { archiveEvidence, writeRecheckQueue } from "./evidence.mjs";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const cfg = JSON.parse(await fs.readFile(path.join(ROOT, "watcher/config.json"), "utf8"));
@@ -154,6 +155,11 @@ if (needsReview.length) warn(`${needsReview.length} verdict(s) not cleared for r
 const ledgerChanged = JSON.stringify(ledger) !== ledgerBefore;
 if (ledgerChanged) await writeJSON(ledgerPath, ledger);
 await fs.writeFile(path.join(process.env.RUNNER_TEMP || "/tmp", "assay-reuse.json"), JSON.stringify({ runDate: TODAY, needsReview }, null, 2));
+
+// Evidence archive (Wayback snapshots of every source) and the free re-check queue.
+try { await archiveEvidence({ A, ROOT, TODAY, log }); } catch (e) { warn(`evidence archive failed: ${e.message}`); }
+try { const rq = await writeRecheckQueue({ A, ROOT, TODAY, needsReview, drafts }); log(`re-check queue: ${rq.q.noData.length} without data, ${rq.q.tooClose.length} too close, ${rq.q.secondCheck.length} awaiting a second check`); }
+catch (e) { warn(`re-check queue failed: ${e.message}`); }
 
 // Release desk: public posts for new releases and finished audits (read by world-of-ai.co.in/assay).
 try { const a = await writeAnnouncements({ A, ROOT, TODAY, fresh, drafts }); if (a.added.length) log(`release desk: ${a.added.length} new post(s): ${a.added.join(", ")}`); }
