@@ -1,0 +1,212 @@
+{
+  "schema": "assay-recheck/1",
+  "generated": "2026-12-25",
+  "noData": [
+    {
+      "key": "anthropic-opus-5-6/c8",
+      "claim": "Fast mode runs up to 2.5 times faster, at $8/$40 per million tokens"
+    },
+    {
+      "key": "anthropic-opus-5-6/c9",
+      "claim": "Acts against Claude's constitution in 0.5% of audited transcripts, against 2.3% for Opus 5.5"
+    },
+    {
+      "key": "anthropic-sonnet-5-6/c3",
+      "claim": "Gains 32 points over Sonnet 5.5 on FrontierCode 2.0 at medium effort (47% against 15%)"
+    },
+    {
+      "key": "anthropic-sonnet-5-6/c4",
+      "claim": "Dishonest on 3.3% of coding tasks with a leaked answer, against 11.7% for Sonnet 5.5"
+    },
+    {
+      "key": "google-gemini-helium/c6",
+      "claim": "Reaches 1,755 on Arena's WebDev leaderboard, up from Hydrogen's 1,699"
+    },
+    {
+      "key": "google-gemini-helium/c7",
+      "claim": "Scores 86.8% on GraphWalks long-context reasoning, up from Hydrogen's 58.5%"
+    },
+    {
+      "key": "openai-gpt-6-3-astra/c4",
+      "claim": "Reviewers preferred its websites over GPT-6.2 Astra's in nearly 4 of 5 comparisons"
+    },
+    {
+      "key": "google-gemini-4-hydrogen/c3",
+      "claim": "Finishes tasks 2.5 times faster than Gemini 3.8 Flash at its default setting"
+    },
+    {
+      "key": "openai-gpt-6-1-terra/c2",
+      "claim": "Scores 50.3% on Terminal-Bench 4.0 at max reasoning, more than double GPT-5.6 Terra's 21.5%"
+    },
+    {
+      "key": "anthropic-haiku-5-5/c2",
+      "claim": "Scores 72.4% on OSWorld 2.1 (offline subset), up from 15.7% for Haiku 4.5"
+    },
+    {
+      "key": "google-gemini-4-argon/c6",
+      "claim": "Finds far more source-code vulnerabilities than Gemini 3.8 Flash Cyber (85.8% vs 71.0%)"
+    },
+    {
+      "key": "anthropic-sonnet-5-5/c1",
+      "claim": "Costs up to 30% less per task than Sonnet 5"
+    },
+    {
+      "key": "anthropic-sonnet-5-5/c3",
+      "claim": "Generates output more than 30% faster than Sonnet 5"
+    },
+    {
+      "key": "anthropic-sonnet-5-5/c4",
+      "claim": "Uses fewer output tokens per task (Slack reported about 14% fewer)"
+    },
+    {
+      "key": "openai-gpt-6-sol-luna/c3",
+      "claim": "Sol makes about half as many factual mistakes as GPT-5.6 Sol"
+    },
+    {
+      "key": "google-gemini-3-8-flash/c2",
+      "claim": "Agentic video understanding uses up to 88% fewer tokens on long-form content"
+    },
+    {
+      "key": "anthropic-opus-4-5-tokens/c1",
+      "claim": "At medium effort, matches Sonnet 4.5 on SWE-bench Verified with 76% fewer output tokens"
+    },
+    {
+      "key": "anthropic-opus-4-5-tokens/c2",
+      "claim": "Cheaper per task than Sonnet 4.5 despite higher token prices"
+    }
+  ],
+  "split": [],
+  "tooClose": [
+    {
+      "key": "anthropic-opus-5-6/c4",
+      "claim": "Edges GPT-6.3 Astra on Terminal-Bench-Science scientific research tasks (79.3% against 78.9%)",
+      "why": "The measured gap of -1.4 points is inside normal measurement noise (±2 points), so neither the claim nor its opposite can be confirmed."
+    },
+    {
+      "key": "google-gemini-4-hydrogen/c1",
+      "claim": "Scores 51 on the Artificial Analysis Intelligence Index at its default setting, ahead of Argon's 50",
+      "why": "The measured gap of 1 points is inside normal measurement noise (±1.5 points), so neither the claim nor its opposite can be confirmed."
+    }
+  ],
+  "secondCheck": [
+    "anthropic-opus-5-6/c1",
+    "anthropic-opus-5-6/c2",
+    "anthropic-opus-5-6/c3",
+    "anthropic-opus-5-6/c4",
+    "anthropic-opus-5-6/c5",
+    "anthropic-opus-5-6/c6",
+    "anthropic-opus-5-6/c7",
+    "anthropic-sonnet-5-6/c1",
+    "anthropic-sonnet-5-6/c2",
+    "google-gemini-helium/c1",
+    "google-gemini-helium/c2",
+    "google-gemini-helium/c3",
+    "google-gemini-helium/c4",
+    "google-gemini-helium/c5",
+    "openai-gpt-6-3-astra/c1",
+    "openai-gpt-6-3-astra/c2",
+    "openai-gpt-6-3-astra/c3",
+    "google-gemini-4-neon/c1",
+    "google-gemini-4-neon/c2",
+    "openai-gpt-6-2-astra-sol/c1",
+    "openai-gpt-6-2-astra-sol/c2",
+    "openai-gpt-6-2-astra-sol/c3",
+    "openai-gpt-6-2-astra-sol/c4",
+    "openai-gpt-6-2-astra-sol/c5",
+    "google-gemini-4-hydrogen/c1",
+    "google-gemini-4-hydrogen/c2",
+    "anthropic-fable-5-2/c1",
+    "anthropic-fable-5-2/c2",
+    "google-gemini-4-carbon/c1",
+    "openai-gpt-6-1-terra/c1",
+    "anthropic-haiku-5-5/c1",
+    "google-gemini-4-argon/c1",
+    "google-gemini-4-argon/c2",
+    "google-gemini-4-argon/c3",
+    "google-gemini-4-argon/c4",
+    "google-gemini-4-argon/c5",
+    "anthropic-sonnet-5-5/c2",
+    "anthropic-sonnet-5-5/c5",
+    "anthropic-opus-5-5/c1",
+    "anthropic-opus-5-5/c2",
+    "anthropic-opus-5-5/c3",
+    "anthropic-opus-5-5/c4",
+    "anthropic-opus-5-5/c5",
+    "openai-gpt-6-sol-luna/c1",
+    "openai-gpt-6-sol-luna/c2",
+    "google-gemini-3-8-flash/c1"
+  ],
+  "needsReview": [
+    {
+      "key": "openai-gpt-6-2-astra-sol/c1",
+      "status": "review",
+      "reasons": [
+        "A newer model in the same family appeared after verification: gpt-6.3-astra."
+      ]
+    },
+    {
+      "key": "openai-gpt-6-2-astra-sol/c2",
+      "status": "review",
+      "reasons": [
+        "A newer model in the same family appeared after verification: gpt-6.3-astra."
+      ]
+    },
+    {
+      "key": "openai-gpt-6-2-astra-sol/c3",
+      "status": "review",
+      "reasons": [
+        "A newer model in the same family appeared after verification: gpt-6.3-astra."
+      ]
+    },
+    {
+      "key": "openai-gpt-6-2-astra-sol/c4",
+      "status": "review",
+      "reasons": [
+        "A newer model in the same family appeared after verification: gpt-6.3-astra."
+      ]
+    },
+    {
+      "key": "anthropic-opus-5-5/c1",
+      "status": "expired",
+      "reasons": [
+        "The evidence is 91 days old; the limit is 90."
+      ]
+    },
+    {
+      "key": "anthropic-opus-5-5/c4",
+      "status": "expired",
+      "reasons": [
+        "The evidence is 91 days old; the limit is 90."
+      ]
+    },
+    {
+      "key": "openai-gpt-6-sol-luna/c1",
+      "status": "expired",
+      "reasons": [
+        "The evidence is 91 days old; the limit is 90."
+      ]
+    },
+    {
+      "key": "openai-gpt-6-sol-luna/c2",
+      "status": "expired",
+      "reasons": [
+        "The evidence is 91 days old; the limit is 90."
+      ]
+    },
+    {
+      "key": "google-gemini-3-8-flash/c1",
+      "status": "expired",
+      "reasons": [
+        "The evidence is 91 days old; the limit is 90."
+      ]
+    }
+  ],
+  "drafts": [
+    "draft-gpt-6-2-cyber-2026-12-22",
+    "draft-gpt-6-3-2026-12-11",
+    "draft-gemini-4-caching-pricing-2026-12-11",
+    "draft-claude-mythos-5-2-2026-11-10",
+    "draft-gpt-6-cyber-2026-11-06",
+    "draft-gpt-6-rosalind-2026-10-31"
+  ]
+}

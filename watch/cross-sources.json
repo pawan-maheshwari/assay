@@ -1,0 +1,100 @@
+{
+  "schema": "assay-cross/1",
+  "generated": "2026-12-25",
+  "feeds": {
+    "epoch": {
+      "status": "ok",
+      "url": "https://epoch.ai/data/benchmark_data.zip",
+      "license": "CC BY 4.0, Epoch AI",
+      "read": "2026-12-25",
+      "models": 549
+    }
+  },
+  "checks": {
+    "anthropic-opus-5-6/c1": [
+      {
+        "publisher": "Epoch AI",
+        "label": "Epoch Capabilities Index",
+        "url": "https://epoch.ai/benchmarks",
+        "date": "2026-12-25",
+        "key": "na",
+        "baseline": 168.29,
+        "candidate": 174.7,
+        "note": "Epoch Capabilities Index: Claude Opus 5.6 174.7 against Claude Opus 5.5 168.3. The 95% ranges overlap, so it can't confirm or refute the order. A different scale, so only the direction is checked. Data: Epoch AI, CC BY."
+      }
+    ],
+    "anthropic-opus-5-6/c2": [
+      {
+        "publisher": "Epoch AI",
+        "label": "Epoch Capabilities Index",
+        "url": "https://epoch.ai/benchmarks",
+        "date": "2026-12-25",
+        "key": "na",
+        "baseline": 174.66,
+        "candidate": 174.7,
+        "note": "Epoch Capabilities Index: Claude Opus 5.6 174.7 against GPT-6.3 Astra 174.7. The 95% ranges overlap, so it can't confirm or refute the order. A different scale, so only the direction is checked. Data: Epoch AI, CC BY."
+      }
+    ],
+    "anthropic-sonnet-5-6/c1": [
+      {
+        "publisher": "Epoch AI",
+        "label": "Epoch Capabilities Index",
+        "url": "https://epoch.ai/benchmarks",
+        "date": "2026-12-25",
+        "key": "na",
+        "baseline": 165.94,
+        "candidate": 168.94,
+        "note": "Epoch Capabilities Index: Claude Sonnet 5.6 168.9 against Claude Sonnet 5.5 165.9. The 95% ranges overlap, so it can't confirm or refute the order. A different scale, so only the direction is checked. Data: Epoch AI, CC BY."
+      }
+    ],
+    "google-gemini-helium/c1": [
+      {
+        "publisher": "Epoch AI",
+        "label": "Epoch Capabilities Index",
+        "url": "https://epoch.ai/benchmarks",
+        "date": "2026-12-25",
+        "key": "na",
+        "baseline": 165.63,
+        "candidate": 166.72,
+        "note": "Epoch Capabilities Index: Gemini Helium 166.7 against Gemini 4 Hydrogen 165.6. The 95% ranges overlap, so it can't confirm or refute the order. A different scale, so only the direction is checked. Data: Epoch AI, CC BY."
+      }
+    ],
+    "openai-gpt-6-2-astra-sol/c4": [
+      {
+        "publisher": "Epoch AI",
+        "label": "Epoch Capabilities Index",
+        "url": "https://epoch.ai/benchmarks",
+        "date": "2026-12-25",
+        "key": "na",
+        "baseline": 169.43,
+        "candidate": 171.04,
+        "note": "Epoch Capabilities Index: GPT-6.2 Astra 171 against GPT-6 Astra 169.4. The 95% ranges overlap, so it can't confirm or refute the order. A different scale, so only the direction is checked. Data: Epoch AI, CC BY."
+      }
+    ],
+    "openai-gpt-6-2-astra-sol/c5": [
+      {
+        "publisher": "Epoch AI",
+        "label": "Epoch Capabilities Index",
+        "url": "https://epoch.ai/benchmarks",
+        "date": "2026-12-25",
+        "key": "na",
+        "baseline": 168,
+        "candidate": 169.33,
+        "note": "Epoch Capabilities Index: GPT-6.2 Sol 169.3 against GPT-6.1 Sol 168. The 95% ranges overlap, so it can't confirm or refute the order. A different scale, so only the direction is checked. Data: Epoch AI, CC BY."
+      }
+    ],
+    "google-gemini-4-hydrogen/c1": [
+      {
+        "publisher": "Epoch AI",
+        "label": "Epoch Capabilities Index",
+        "url": "https://epoch.ai/benchmarks",
+        "date": "2026-12-25",
+        "key": "na",
+        "baseline": 166.5,
+        "candidate": 165.63,
+        "note": "Epoch Capabilities Index: Gemini 4 Hydrogen 165.6 against Gemini 4 Argon 166.5. The 95% ranges overlap, so it can't confirm or refute the order. A different scale, so only the direction is checked. Data: Epoch AI, CC BY."
+      }
+    ]
+  },
+  "unmatched": []
+}

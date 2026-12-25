@@ -1,26 +1,20 @@
 {
   "reuse": {
-    "cleared": 41,
-    "needsReview": 5
+    "cleared": 37,
+    "needsReview": 9
   },
   "mode": "desk",
-  "generatedAt": "2026-12-22T02:31:17.837Z",
-  "runDate": "2026-12-22",
-  "trigger": "on-demand",
-  "fullAudit": true,
-  "runUrl": "https://github.com/pawan-maheshwari/assay/actions/runs/50954613214",
+  "generatedAt": "2026-12-25T11:00:11.727Z",
+  "runDate": "2026-12-25",
+  "trigger": "scheduled",
+  "fullAudit": false,
+  "runUrl": "https://github.com/pawan-maheshwari/assay/actions/runs/51773695523",
   "keys": {
     "openai": false,
     "anthropic": false,
     "gemini": false
   },
-  "newModels": [
-    {
-      "provider": "openai",
-      "id": "gpt-6.2-cyber",
-      "via": "release notes"
-    }
-  ],
+  "newModels": [],
   "scenarios": {},
   "skipped": {}
 }

@@ -1,0 +1,20 @@
+{
+  "reuse": {
+    "cleared": 37,
+    "needsReview": 9
+  },
+  "mode": "desk",
+  "generatedAt": "2026-12-25T11:00:11.727Z",
+  "runDate": "2026-12-25",
+  "trigger": "scheduled",
+  "fullAudit": false,
+  "runUrl": "https://github.com/pawan-maheshwari/assay/actions/runs/51773695523",
+  "keys": {
+    "openai": false,
+    "anthropic": false,
+    "gemini": false
+  },
+  "newModels": [],
+  "scenarios": {},
+  "skipped": {}
+}
