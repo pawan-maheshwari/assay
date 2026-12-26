@@ -24,7 +24,7 @@
     },
     "https://artificialanalysis.ai/models/comparisons/claude-opus-5-6-vs-claude-opus-5-5": {
       "sourceDate": "2026-12-21",
-      "lastTry": "2026-12-25",
+      "lastTry": "2026-12-26",
       "error": "save HTTP 523"
     },
     "https://artificialanalysis.ai/models/comparisons/claude-opus-5-6-vs-gpt-6-3-astra": {
@@ -278,11 +278,214 @@
       "timestamp": "20261125050944",
       "archivedOn": "2026-12-25",
       "lastTry": "2026-12-25"
+    },
+    "https://9to5mac.com/2026/10/07/anthropic-upgrades-claude-with-new-haiku-5-5-model-details-here/": {
+      "sourceDate": "2026-10-07",
+      "snapshot": "https://web.archive.org/web/20261007184530/https://9to5mac.com/2026/10/07/anthropic-upgrades-claude-with-new-haiku-5-5-model-details-here/",
+      "timestamp": "20261007184530",
+      "archivedOn": "2026-12-26",
+      "lastTry": "2026-12-26"
+    },
+    "https://artificialanalysis.ai/models/claude-4-5-haiku": {
+      "sourceDate": "2026-11-24",
+      "snapshot": "https://web.archive.org/web/20261125050946/https://artificialanalysis.ai/models/claude-4-5-haiku",
+      "timestamp": "20261125050946",
+      "archivedOn": "2026-12-26",
+      "lastTry": "2026-12-26"
+    },
+    "https://artificialanalysis.ai/models/claude-haiku-5-5": {
+      "sourceDate": "2026-11-24",
+      "snapshot": "https://web.archive.org/web/20261125050936/https://artificialanalysis.ai/models/claude-haiku-5-5",
+      "timestamp": "20261125050936",
+      "archivedOn": "2026-12-26",
+      "lastTry": "2026-12-26"
+    },
+    "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-4-argon/": {
+      "sourceDate": "2026-09-30",
+      "snapshot": "https://web.archive.org/web/20261001002411/https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-4-argon/",
+      "timestamp": "20261001002411",
+      "archivedOn": "2026-12-26",
+      "lastTry": "2026-12-26"
+    },
+    "https://deepmind.google/models/gemini/": {
+      "sourceDate": "2026-09-30",
+      "snapshot": "https://web.archive.org/web/20260930224927/https://deepmind.google/models/gemini/",
+      "timestamp": "20260930224927",
+      "archivedOn": "2026-12-26",
+      "lastTry": "2026-12-26"
+    },
+    "https://storage.googleapis.com/deepmind-media/gemini/gemini_4_argon_model_evaluation.pdf": {
+      "sourceDate": "2026-09-30",
+      "snapshot": "https://web.archive.org/web/20260930213125/https://storage.googleapis.com/deepmind-media/gemini/gemini_4_argon_model_evaluation.pdf",
+      "timestamp": "20260930213125",
+      "archivedOn": "2026-12-26",
+      "lastTry": "2026-12-26"
+    },
+    "https://cwe-bench.com/?v=v1": {
+      "sourceDate": "2026-09-30",
+      "snapshot": "https://web.archive.org/web/20260930213137/https://cwe-bench.com/?v=v1",
+      "timestamp": "20260930213137",
+      "archivedOn": "2026-12-26",
+      "lastTry": "2026-12-26"
+    },
+    "https://kingy.ai/blog/gemini-4-argon-specs-benchmarks-pricing/": {
+      "sourceDate": "2026-09-30",
+      "snapshot": "https://web.archive.org/web/20261101003720/https://kingy.ai/blog/gemini-4-argon-specs-benchmarks-pricing/",
+      "timestamp": "20261101003720",
+      "archivedOn": "2026-12-26",
+      "lastTry": "2026-12-26"
+    },
+    "https://www.anthropic.com/claude-sonnet-5-5": {
+      "sourceDate": "2026-09-28",
+      "snapshot": "https://web.archive.org/web/20260929000459/https://www.anthropic.com/claude-sonnet-5-5",
+      "timestamp": "20260929000459",
+      "archivedOn": "2026-12-26",
+      "lastTry": "2026-12-26"
+    },
+    "https://platform.claude.com/docs/en/models/sonnet-5-5/whats-new-sonnet-5-5": {
+      "sourceDate": "2026-09-28",
+      "snapshot": "https://web.archive.org/web/20260928221402/https://platform.claude.com/docs/en/models/sonnet-5-5/whats-new-sonnet-5-5",
+      "timestamp": "20260928221402",
+      "archivedOn": "2026-12-26",
+      "lastTry": "2026-12-26"
+    },
+    "https://artificialanalysis.ai/models/comparisons/claude-sonnet-5-5-vs-claude-sonnet-5": {
+      "sourceDate": "2026-09-28",
+      "lastTry": "2026-12-26",
+      "error": "save HTTP 523"
+    },
+    "https://kingy.ai/blog/claude-sonnet-5-5-specs-benchmarks-pricing/": {
+      "sourceDate": "2026-09-28",
+      "snapshot": "https://web.archive.org/web/20260928221351/https://kingy.ai/blog/claude-sonnet-5-5-specs-benchmarks-pricing/",
+      "timestamp": "20260928221351",
+      "archivedOn": "2026-12-26",
+      "lastTry": "2026-12-26"
+    },
+    "https://www.marktechpost.com/2026/09/28/anthropic-releases-claude-sonnet-5-5-70-6-on-terminal-bench-4-0-at-the-same-2-10-price/": {
+      "sourceDate": "2026-09-28",
+      "snapshot": "https://web.archive.org/web/20261005133654/https://www.marktechpost.com/2026/09/28/anthropic-releases-claude-sonnet-5-5-70-6-on-terminal-bench-4-0-at-the-same-2-10-price/",
+      "timestamp": "20261005133654",
+      "archivedOn": "2026-12-26",
+      "lastTry": "2026-12-26"
+    },
+    "https://www.anthropic.com/claude-opus-5-5": {
+      "sourceDate": "2026-09-22",
+      "snapshot": "https://web.archive.org/web/20260922224924/https://www.anthropic.com/claude-opus-5-5",
+      "timestamp": "20260922224924",
+      "archivedOn": "2026-12-26",
+      "lastTry": "2026-12-26"
+    },
+    "https://coursiv.io/blog/claude-opus-5-5": {
+      "sourceDate": "2026-09-22",
+      "lastTry": "2026-12-26",
+      "error": "save HTTP 520"
+    },
+    "https://artificialanalysis.ai/models/claude-opus-5-medium": {
+      "sourceDate": "2026-07-24",
+      "snapshot": "https://web.archive.org/web/20260724200359/https://artificialanalysis.ai/models/claude-opus-5-medium",
+      "timestamp": "20260724200359",
+      "archivedOn": "2026-12-26",
+      "lastTry": "2026-12-26"
+    },
+    "https://artificialanalysis.ai/models/claude-opus-5-5-medium": {
+      "sourceDate": "2026-09-23",
+      "snapshot": "https://web.archive.org/web/20261226102737/https://artificialanalysis.ai/models/claude-opus-5-5-medium",
+      "timestamp": "20261226102737",
+      "archivedOn": "2026-12-26",
+      "lastTry": "2026-12-26"
+    },
+    "https://artificialanalysis.ai/models/claude-opus-5": {
+      "sourceDate": "2026-07-24",
+      "snapshot": "https://web.archive.org/web/20260725042557/https://artificialanalysis.ai/models/claude-opus-5",
+      "timestamp": "20260725042557",
+      "archivedOn": "2026-12-26",
+      "lastTry": "2026-12-26"
+    },
+    "https://artificialanalysis.ai/articles/claude-opus-5-5": {
+      "sourceDate": "2026-09-23",
+      "snapshot": "https://web.archive.org/web/20260923165435/https://artificialanalysis.ai/articles/claude-opus-5-5",
+      "timestamp": "20260923165435",
+      "archivedOn": "2026-12-26",
+      "lastTry": "2026-12-26"
+    },
+    "https://openai.com/index/introducing-gpt-6-sol-and-luna/": {
+      "sourceDate": "2026-09-22",
+      "snapshot": "https://web.archive.org/web/20260922221329/https://openai.com/index/introducing-gpt-6-sol-and-luna/",
+      "timestamp": "20260922221329",
+      "archivedOn": "2026-12-26",
+      "lastTry": "2026-12-26"
+    },
+    "https://coursiv.io/blog/gpt-6-sol-luna": {
+      "sourceDate": "2026-09-22",
+      "lastTry": "2026-12-26",
+      "error": "save HTTP 520"
+    },
+    "https://artificialanalysis.ai/articles/gpt-6-sol-and-luna-push-the-cost-efficiency-frontier": {
+      "sourceDate": "2026-09-23",
+      "snapshot": "https://web.archive.org/web/20260923075109/https://artificialanalysis.ai/articles/gpt-6-sol-and-luna-push-the-cost-efficiency-frontier",
+      "timestamp": "20260923075109",
+      "archivedOn": "2026-12-26",
+      "lastTry": "2026-12-26"
+    },
+    "https://x.com/ArtificialAnlys/status/2102462962758033624": {
+      "sourceDate": "2026-09-23",
+      "lastTry": "2026-12-26",
+      "error": "save HTTP 523"
+    },
+    "https://artificialanalysis.ai/models/gpt-5-6-sol": {
+      "sourceDate": "2026-07-09",
+      "snapshot": "https://web.archive.org/web/20260709182824/https://artificialanalysis.ai/models/gpt-5-6-sol",
+      "timestamp": "20260709182824",
+      "archivedOn": "2026-12-26",
+      "lastTry": "2026-12-26"
+    },
+    "https://artificialanalysis.ai/models/gpt-6-sol": {
+      "sourceDate": "2026-09-23",
+      "snapshot": "https://web.archive.org/web/20260924104337/https://artificialanalysis.ai/models/gpt-6-sol",
+      "timestamp": "20260924104337",
+      "archivedOn": "2026-12-26",
+      "lastTry": "2026-12-26"
+    },
+    "https://blog.google/innovation-and-ai/models-and-research/gemini-models/3-8-flash-and-3-8-flash-cyber/": {
+      "sourceDate": "2026-09-02",
+      "snapshot": "https://web.archive.org/web/20260903020323/https://blog.google/innovation-and-ai/models-and-research/gemini-models/3-8-flash-and-3-8-flash-cyber/",
+      "timestamp": "20260903020323",
+      "archivedOn": "2026-12-26",
+      "lastTry": "2026-12-26"
+    },
+    "https://codersera.com/blog/gemini-3-8-flash-complete-guide-2026/": {
+      "sourceDate": "2026-09-03",
+      "snapshot": "https://web.archive.org/web/20261226102901/https://codersera.com/blog/gemini-3-8-flash-complete-guide-2026/",
+      "timestamp": "20261226102901",
+      "archivedOn": "2026-12-26",
+      "lastTry": "2026-12-26"
+    },
+    "https://cloud.google.com/gemini-enterprise-agent-platform/generative-ai/pricing": {
+      "sourceDate": "2026-09",
+      "snapshot": "https://web.archive.org/web/20261226102934/https://cloud.google.com/gemini-enterprise-agent-platform/generative-ai/pricing",
+      "timestamp": "20261226102934",
+      "archivedOn": "2026-12-26",
+      "lastTry": "2026-12-26"
+    },
+    "https://www.theregister.com/ai-and-ml/2026/09/02/with-gemini-38-flash-google-reminds-everyone-its-still-in-the-race/5294049": {
+      "sourceDate": "2026-09-02",
+      "snapshot": "https://web.archive.org/web/20260902222943/https://www.theregister.com/ai-and-ml/2026/09/02/with-gemini-38-flash-google-reminds-everyone-its-still-in-the-race/5294049",
+      "timestamp": "20260902222943",
+      "archivedOn": "2026-12-26",
+      "lastTry": "2026-12-26"
+    },
+    "https://venturebeat.com/ai/anthropics-claude-opus-4-5-is-here-cheaper-ai-infinite-chats-and-coding": {
+      "sourceDate": "2025-11-24",
+      "lastTry": "2026-12-26"
+    },
+    "https://itecsonline.com/post/opus-4-5-features": {
+      "sourceDate": "2025-11-25",
+      "lastTry": "2026-12-26"
     }
   },
-  "updated": "2026-12-25",
+  "updated": "2026-12-26",
   "coverage": {
     "sources": 71,
-    "archived": 39
+    "archived": 64
   }
 }
