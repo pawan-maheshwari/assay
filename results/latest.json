@@ -4,11 +4,11 @@
     "needsReview": 9
   },
   "mode": "desk",
-  "generatedAt": "2026-12-25T11:00:11.727Z",
-  "runDate": "2026-12-25",
+  "generatedAt": "2026-12-28T12:04:11.380Z",
+  "runDate": "2026-12-28",
   "trigger": "scheduled",
-  "fullAudit": false,
-  "runUrl": "https://github.com/pawan-maheshwari/assay/actions/runs/51773695523",
+  "fullAudit": true,
+  "runUrl": "https://github.com/pawan-maheshwari/assay/actions/runs/52290509489",
   "keys": {
     "openai": false,
     "anthropic": false,
