@@ -1,12 +1,12 @@
 {
   "schema": "assay-cross/1",
-  "generated": "2026-12-29",
+  "generated": "2026-12-30",
   "feeds": {
     "epoch": {
       "status": "ok",
       "url": "https://epoch.ai/data/benchmark_data.zip",
       "license": "CC BY 4.0, Epoch AI",
-      "read": "2026-12-29",
+      "read": "2026-12-30",
       "models": 547
     }
   },
@@ -16,11 +16,11 @@
         "publisher": "Epoch AI",
         "label": "Epoch Capabilities Index",
         "url": "https://epoch.ai/benchmarks",
-        "date": "2026-12-29",
+        "date": "2026-12-30",
         "key": "na",
-        "baseline": 168.27,
-        "candidate": 175.79,
-        "note": "Epoch Capabilities Index: Claude Opus 5.6 175.8 against Claude Opus 5.5 168.3. The 95% ranges overlap, so it can't confirm or refute the order. A different scale, so only the direction is checked. Data: Epoch AI, CC BY."
+        "baseline": 168.58,
+        "candidate": 176.46,
+        "note": "Epoch Capabilities Index: Claude Opus 5.6 176.5 against Claude Opus 5.5 168.6. The 95% ranges overlap, so it can't confirm or refute the order. A different scale, so only the direction is checked. Data: Epoch AI, CC BY."
       }
     ],
     "anthropic-opus-5-6/c2": [
@@ -28,11 +28,11 @@
         "publisher": "Epoch AI",
         "label": "Epoch Capabilities Index",
         "url": "https://epoch.ai/benchmarks",
-        "date": "2026-12-29",
+        "date": "2026-12-30",
         "key": "na",
-        "baseline": 174.77,
-        "candidate": 175.79,
-        "note": "Epoch Capabilities Index: Claude Opus 5.6 175.8 against GPT-6.3 Astra 174.8. The 95% ranges overlap, so it can't confirm or refute the order. A different scale, so only the direction is checked. Data: Epoch AI, CC BY."
+        "baseline": 174.5,
+        "candidate": 176.46,
+        "note": "Epoch Capabilities Index: Claude Opus 5.6 176.5 against GPT-6.3 Astra 174.5. The 95% ranges overlap, so it can't confirm or refute the order. A different scale, so only the direction is checked. Data: Epoch AI, CC BY."
       }
     ],
     "anthropic-sonnet-5-6/c1": [
@@ -40,11 +40,11 @@
         "publisher": "Epoch AI",
         "label": "Epoch Capabilities Index",
         "url": "https://epoch.ai/benchmarks",
-        "date": "2026-12-29",
+        "date": "2026-12-30",
         "key": "na",
-        "baseline": 165.91,
-        "candidate": 169.04,
-        "note": "Epoch Capabilities Index: Claude Sonnet 5.6 169 against Claude Sonnet 5.5 165.9. The 95% ranges overlap, so it can't confirm or refute the order. A different scale, so only the direction is checked. Data: Epoch AI, CC BY."
+        "baseline": 166.08,
+        "candidate": 169.65,
+        "note": "Epoch Capabilities Index: Claude Sonnet 5.6 169.7 against Claude Sonnet 5.5 166.1. The 95% ranges overlap, so it can't confirm or refute the order. A different scale, so only the direction is checked. Data: Epoch AI, CC BY."
       }
     ],
     "google-gemini-helium/c1": [
@@ -52,11 +52,11 @@
         "publisher": "Epoch AI",
         "label": "Epoch Capabilities Index",
         "url": "https://epoch.ai/benchmarks",
-        "date": "2026-12-29",
+        "date": "2026-12-30",
         "key": "na",
-        "baseline": 165.59,
-        "candidate": 166.72,
-        "note": "Epoch Capabilities Index: Gemini Helium 166.7 against Gemini 4 Hydrogen 165.6. The 95% ranges overlap, so it can't confirm or refute the order. A different scale, so only the direction is checked. Data: Epoch AI, CC BY."
+        "baseline": 165.76,
+        "candidate": 167,
+        "note": "Epoch Capabilities Index: Gemini Helium 167 against Gemini 4 Hydrogen 165.8. The 95% ranges overlap, so it can't confirm or refute the order. A different scale, so only the direction is checked. Data: Epoch AI, CC BY."
       }
     ],
     "openai-gpt-6-2-astra-sol/c4": [
@@ -64,11 +64,11 @@
         "publisher": "Epoch AI",
         "label": "Epoch Capabilities Index",
         "url": "https://epoch.ai/benchmarks",
-        "date": "2026-12-29",
+        "date": "2026-12-30",
         "key": "na",
-        "baseline": 169.43,
-        "candidate": 171.05,
-        "note": "Epoch Capabilities Index: GPT-6.2 Astra 171.1 against GPT-6 Astra 169.4. The 95% ranges overlap, so it can't confirm or refute the order. A different scale, so only the direction is checked. Data: Epoch AI, CC BY."
+        "baseline": 169.69,
+        "candidate": 171.47,
+        "note": "Epoch Capabilities Index: GPT-6.2 Astra 171.5 against GPT-6 Astra 169.7. The 95% ranges overlap, so it can't confirm or refute the order. A different scale, so only the direction is checked. Data: Epoch AI, CC BY."
       }
     ],
     "openai-gpt-6-2-astra-sol/c5": [
@@ -76,11 +76,11 @@
         "publisher": "Epoch AI",
         "label": "Epoch Capabilities Index",
         "url": "https://epoch.ai/benchmarks",
-        "date": "2026-12-29",
+        "date": "2026-12-30",
         "key": "na",
-        "baseline": 168.02,
-        "candidate": 169.38,
-        "note": "Epoch Capabilities Index: GPT-6.2 Sol 169.4 against GPT-6.1 Sol 168. The 95% ranges overlap, so it can't confirm or refute the order. A different scale, so only the direction is checked. Data: Epoch AI, CC BY."
+        "baseline": 168.3,
+        "candidate": 169.64,
+        "note": "Epoch Capabilities Index: GPT-6.2 Sol 169.6 against GPT-6.1 Sol 168.3. The 95% ranges overlap, so it can't confirm or refute the order. A different scale, so only the direction is checked. Data: Epoch AI, CC BY."
       }
     ],
     "google-gemini-4-hydrogen/c1": [
@@ -88,11 +88,11 @@
         "publisher": "Epoch AI",
         "label": "Epoch Capabilities Index",
         "url": "https://epoch.ai/benchmarks",
-        "date": "2026-12-29",
+        "date": "2026-12-30",
         "key": "na",
-        "baseline": 166.44,
-        "candidate": 165.59,
-        "note": "Epoch Capabilities Index: Gemini 4 Hydrogen 165.6 against Gemini 4 Argon 166.4. The 95% ranges overlap, so it can't confirm or refute the order. A different scale, so only the direction is checked. Data: Epoch AI, CC BY."
+        "baseline": 166.6,
+        "candidate": 165.76,
+        "note": "Epoch Capabilities Index: Gemini 4 Hydrogen 165.8 against Gemini 4 Argon 166.6. The 95% ranges overlap, so it can't confirm or refute the order. A different scale, so only the direction is checked. Data: Epoch AI, CC BY."
       }
     ]
   },

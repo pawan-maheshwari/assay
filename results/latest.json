@@ -1,14 +1,14 @@
 {
   "reuse": {
-    "cleared": 37,
-    "needsReview": 9
+    "cleared": 35,
+    "needsReview": 11
   },
   "mode": "desk",
-  "generatedAt": "2026-12-28T12:04:11.380Z",
-  "runDate": "2026-12-28",
+  "generatedAt": "2026-12-30T11:03:17.768Z",
+  "runDate": "2026-12-30",
   "trigger": "scheduled",
-  "fullAudit": true,
-  "runUrl": "https://github.com/pawan-maheshwari/assay/actions/runs/52290509489",
+  "fullAudit": false,
+  "runUrl": "https://github.com/pawan-maheshwari/assay/actions/runs/52736075900",
   "keys": {
     "openai": false,
     "anthropic": false,
