@@ -24,7 +24,7 @@
     },
     "https://artificialanalysis.ai/models/comparisons/claude-opus-5-6-vs-claude-opus-5-5": {
       "sourceDate": "2026-12-21",
-      "lastTry": "2026-12-31",
+      "lastTry": "2027-01-01",
       "error": "save HTTP 523"
     },
     "https://artificialanalysis.ai/models/comparisons/claude-opus-5-6-vs-gpt-6-3-astra": {
@@ -351,7 +351,7 @@
     },
     "https://artificialanalysis.ai/models/comparisons/claude-sonnet-5-5-vs-claude-sonnet-5": {
       "sourceDate": "2026-09-28",
-      "lastTry": "2026-12-31",
+      "lastTry": "2027-01-01",
       "error": "save HTTP 523"
     },
     "https://kingy.ai/blog/claude-sonnet-5-5-specs-benchmarks-pricing/": {
@@ -377,7 +377,7 @@
     },
     "https://coursiv.io/blog/claude-opus-5-5": {
       "sourceDate": "2026-09-22",
-      "lastTry": "2026-12-31",
+      "lastTry": "2027-01-01",
       "error": "save HTTP 520"
     },
     "https://artificialanalysis.ai/models/claude-opus-5-medium": {
@@ -417,8 +417,8 @@
     },
     "https://coursiv.io/blog/gpt-6-sol-luna": {
       "sourceDate": "2026-09-22",
-      "lastTry": "2026-12-31",
-      "error": "save HTTP 429"
+      "lastTry": "2027-01-01",
+      "error": "save HTTP 520"
     },
     "https://artificialanalysis.ai/articles/gpt-6-sol-and-luna-push-the-cost-efficiency-frontier": {
       "sourceDate": "2026-09-23",
@@ -429,7 +429,7 @@
     },
     "https://x.com/ArtificialAnlys/status/2102462962758033624": {
       "sourceDate": "2026-09-23",
-      "lastTry": "2026-12-31",
+      "lastTry": "2027-01-01",
       "error": "save HTTP 429"
     },
     "https://artificialanalysis.ai/models/gpt-5-6-sol": {
@@ -476,7 +476,7 @@
     },
     "https://venturebeat.com/ai/anthropics-claude-opus-4-5-is-here-cheaper-ai-infinite-chats-and-coding": {
       "sourceDate": "2025-11-24",
-      "lastTry": "2026-12-31",
+      "lastTry": "2027-01-01",
       "error": "save HTTP 429"
     },
     "https://itecsonline.com/post/opus-4-5-features": {
@@ -487,7 +487,7 @@
       "archivedOn": "2026-12-27"
     }
   },
-  "updated": "2026-12-31",
+  "updated": "2027-01-01",
   "coverage": {
     "sources": 71,
     "archived": 65
